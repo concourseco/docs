@@ -1,105 +1,86 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "maple",
   "name": "Concourse 101",
   "colors": {
-    "primary": "#7591F4",
-    "light": "#2552ED",
-    "dark": "#7591F4"
+    "primary": "#5C77F9",
+    "light": "#7591F4",
+    "dark": "#1F49DB"
   },
-  "favicon": "/favicon.svg",
+  "background": { "color": { "light": "#FFFFFF", "dark": "#0D1018" } },
+  "appearance": { "default": "system" },
+  "fonts": {
+    "heading": { "family": "Season Mix", "source": "/fonts/SeasonMix-Regular.woff2", "format": "woff2", "weight": 400 },
+    "body": { "family": "Zalando Sans", "source": "/fonts/zalando-sans-latin.woff2", "format": "woff2" }
+  },
+  "logo": { "light": "/logo/light.svg", "dark": "/logo/dark.svg" },
+  "favicon": "/favicon.png",
+  "navbar": {
+    "links": [{ "label": "Website", "href": "https://www.concourse.ai" }],
+    "primary": { "type": "button", "label": "Open Concourse", "href": "https://app.concourse.co/" }
+  },
   "navigation": {
-    "tabs": [
+    "groups": [
       {
-        "tab": "Concourse 101",
-        "icon": "book",
-        "groups": [
-          {
-            "group": "Getting Started",
-            "pages": [
-              "concourse-101/getting-started/product-overview",
-              "concourse-101/product-overview/how-concourse-is-different-from-traditional-bi",
-              "concourse-101/getting-started/how-concourse-is-different-from-generic-chatbots",
-              "concourse-101/getting-started/transparent-by-design"
-            ]
-          },
-          {
-            "group": "Core concepts",
-            "pages": [
-              "concourse-101/core-concepts/workbooks",
-              "concourse-101/core-concepts/report",
-              "concourse-101/core-concepts/memories",
-              "concourse-101/core-concepts/prompt-library",
-              "concourse-101/core-concepts/integrations",
-              "concourse-101/core-concepts/exports-and-sharing"
-            ]
-          },
-          {
-            "group": "Common use cases",
-            "pages": [
-              "concourse-101/common-use-cases/monthly-close-support",
-              "concourse-101/common-use-cases/ad-hoc-analysis",
-              "concourse-101/common-use-cases/board-and-investor-reporting"
-            ]
-          },
-          {
-            "group": "Prompting best practices",
-            "pages": [
-              "concourse-101/prompting-best-practices/shape-the-output-format",
-              "concourse-101/prompting-best-practices/iterate-instead-of-over-specifying",
-              "concourse-101/prompting-best-practices/choose-the-right-level-of-structure",
-              "concourse-101/prompting-best-practices/call-out-key-definitions-and-assumptions",
-              "concourse-101/prompting-best-practices/anchor-the-scope",
-              "concourse-101/prompting-best-practices/start-with-the-job-to-be-done"
-            ]
-          }
+        "group": "Getting started",
+        "pages": [
+          "concourse-101/getting-started/product-overview",
+          "concourse-101/glossary",
+          "concourse-101/getting-started/transparent-by-design"
+        ]
+      },
+      {
+        "group": "Core concepts",
+        "pages": [
+          "concourse-101/core-concepts/threads",
+          "concourse-101/core-concepts/home",
+          "concourse-101/core-concepts/workflows",
+          "concourse-101/core-concepts/artifacts",
+          "concourse-101/core-concepts/integrations",
+          "concourse-101/core-concepts/memories",
+          "concourse-101/core-concepts/exports-and-sharing"
+        ]
+      },
+      {
+        "group": "Common use cases",
+        "pages": [
+          "concourse-101/common-use-cases/monthly-close-support",
+          "concourse-101/common-use-cases/ad-hoc-analysis",
+          "concourse-101/common-use-cases/board-and-investor-reporting"
+        ]
+      },
+      {
+        "group": "Prompting best practices",
+        "pages": [
+          "concourse-101/prompting-best-practices/start-with-the-job-to-be-done",
+          "concourse-101/prompting-best-practices/anchor-the-scope",
+          "concourse-101/prompting-best-practices/shape-the-output-format",
+          "concourse-101/prompting-best-practices/iterate-instead-of-over-specifying",
+          "concourse-101/prompting-best-practices/choose-the-right-level-of-structure",
+          "concourse-101/prompting-best-practices/call-out-key-definitions-and-assumptions"
+        ]
+      },
+      {
+        "group": "Legacy",
+        "pages": [
+          "concourse-101/core-concepts/workbooks",
+          "concourse-101/core-concepts/report",
+          "concourse-101/core-concepts/prompt-library"
         ]
       }
     ]
   },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@concourse.co"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Go to App",
-      "href": "https://app.concourse.co"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
+  "redirects": [
+    { "source": "/concourse-101/getting-started/how-concourse-is-different-from-generic-chatbots", "destination": "/concourse-101/core-concepts/threads" },
+    { "source": "/concourse-101/product-overview/how-concourse-is-different-from-traditional-bi", "destination": "/concourse-101/getting-started/product-overview" },
+    { "source": "/concourse-101/integrations", "destination": "/concourse-101/core-concepts/integrations" }
+  ],
+  "contextual": { "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"] },
   "footer": {
-    "socials": {
-      "x": "https://x.com/Concourse_ai",
-      "linkedin": "https://www.linkedin.com/company/concourseai/"
-    }
-  },
-  "background": {
-    "color": {
-      "dark": "#0D1018"
-    },
-    "decoration": "grid"
-  },
-  "appearance": {
-    "strict": true,
-    "default": "dark"
+    "links": [{ "header": "Concourse", "items": [
+      { "label": "Website", "href": "https://www.concourse.ai" },
+      { "label": "Support", "href": "mailto:support@concourse.co" }
+    ] }],
+    "socials": { "x": "https://x.com/Concourse_ai", "linkedin": "https://www.linkedin.com/company/concourseai/" }
   }
 }
