@@ -1,19 +1,11 @@
 ---
-title: "Iterate instead of over-specifying"
+title: "Refine the answer in the thread"
 ---
 
-You do not need the perfect prompt up front. Think in passes.
+Ask the first question, read the result, then ask for the next cut in the same thread. For example:
 
-1. Start broad (Ask Mode):
+1. “Summarize November revenue and gross margin against October.”
+2. “Break out the margin change by product line. Which line explains the most?”
+3. “Save a report with the comparison and three bullets for the close meeting.”
 
-   "Give me a monthly close summary for November, focusing on revenue and gross margin."
-2. Tighten (toward Build Mode):
-
-   "Shorten this to 3 bullet points suitable for a quick team update."
-3. Deep dive:
-
-   "Now drill into the top 5 drivers of gross margin change by product line."
-
-Short, directional follow-ups like "narrow to enterprise", "add charts", or "make this more executive-ready" work well.
-
-Because Concourse is transparent by design, you can always look at the reasoning and SQL, adjust logic, re-run queries, and converge on a version you trust.
+If the numbers don't match your expectations, [check the answer](/concourse-101/getting-started/transparent-by-design) before asking for the final report.

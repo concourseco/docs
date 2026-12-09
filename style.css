@@ -1,0 +1,5 @@
+#page-title,
+#content :is(h2, h3, h4) {
+  font-weight: 400;
+  letter-spacing: normal;
+}
