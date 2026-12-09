@@ -1,0 +1,56 @@
+---
+title: "Prepare an Oracle Fusion Cloud connection"
+sidebarTitle: "Oracle Fusion Cloud"
+description: "Review identity, API access, and ERP or EPM requirements with Concourse support."
+---
+
+<Warning>
+Oracle Fusion Cloud is not currently listed as a self-service connector in Concourse. Contact [support@concourse.co](mailto:support@concourse.co) to confirm availability before creating an application or sharing credentials. These are preparation steps for an agreed setup, not a promise of an active connector.
+</Warning>
+
+You need an Oracle administrator with access to the OCI IAM identity domain or IDCS tenant associated with your Fusion environment.
+
+## Confirm your environment and data needs
+
+Tell Concourse which environment you want to connect and whether you need Fusion ERP, EPM, or both. Agree on the API resources and authentication configuration first.
+
+| Area | Examples to discuss |
+| --- | --- |
+| Fusion ERP | General ledger journals, ledger balances, payables, receivables, suppliers, customers, bank accounts, exchange rates, expenses, and chart of accounts |
+| EPM | Planning budgets and forecasts, FCCS consolidation journals, ARCS reconciliations, and enterprise journals |
+
+The available APIs, scopes, and data depend on your Oracle products and permissions. Don't assume that configuring an EPM hostname enables every EPM module.
+
+## Create a confidential application if requested
+
+If Concourse confirms a client-credentials setup for your environment:
+
+1. In the [Oracle Cloud Console](https://cloud.oracle.com), open **Identity & Security > Identity > Domains**.
+2. Select the identity domain associated with your Fusion environment.
+3. Open **Integrated Applications** and click **Add Application**.
+4. Choose **Confidential Application**, then **Launch Workflow**.
+5. Name the application `Concourse Integration`.
+6. Under **Client Configuration**, enable **Client Credentials**.
+7. Configure the resource scopes and service-user authorization agreed with your Oracle administrator and Concourse.
+8. Complete the workflow and activate the application.
+9. Save its **Client ID** and **Client Secret** securely.
+
+Use the scopes configured for your Oracle resource application. ERP and EPM can require different scopes or identity domains; don't copy a sample scope without checking it against your tenant.
+
+## Gather the connection details
+
+| Detail | Where to find it |
+| --- | --- |
+| IDCS Service Instance URL | The domain URL on the identity domain's overview page, such as `https://idcs-example.identity.oraclecloud.com` |
+| Client ID | The confidential application's general information |
+| Client Secret | The same application's secret |
+| Fusion Host | Your Fusion environment's hostname, without `https://` or a path |
+| EPM Host | Your EPM environment's hostname, if applicable |
+
+If ERP and EPM use different identity domains, tell Concourse before setup. Keep their credentials and scopes separate.
+
+## Verify the agreed connection
+
+Share secrets only through the secure channel agreed with support. After setup, verify one approved API resource and compare a known record with Oracle.
+
+If access fails, have your Oracle administrator check that the application is active, its scopes are correct, and the service identity can read the requested resource. Coordinate secret rotation with Concourse so the connection can be updated.

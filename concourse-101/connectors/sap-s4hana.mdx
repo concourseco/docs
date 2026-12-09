@@ -1,0 +1,57 @@
+---
+title: "Prepare an SAP S/4HANA connection"
+sidebarTitle: "SAP S/4HANA"
+description: "Gather your OData endpoint and service-user requirements with your SAP administrator."
+---
+
+<Note>
+SAP setup is support-assisted. Contact [support@concourse.co](mailto:support@concourse.co) to confirm availability and the supported configuration for your SAP edition before creating credentials. The SAP tile does not provide a self-service connection form.
+</Note>
+
+You need an SAP administrator who can configure OData access and a dedicated integration identity. SAP S/4HANA Cloud and on-premises editions have different administration tools.
+
+## Confirm the API endpoint
+
+Ask your SAP administrator for the HTTPS base URL that serves the required OData APIs. Don't assume that the URL used to open the SAP application is also its API endpoint.
+
+Examples of endpoint shapes are:
+
+- Cloud: `https://your-tenant.s4hana.ondemand.com`
+- On-premises: `https://sap.example.com:8443`
+
+The endpoint must be reachable from Concourse. For a private system, agree on the network arrangement with Concourse and your IT team before continuing.
+
+## Create a dedicated integration user
+
+Ask your SAP administrator to create an identity with read access to the approved OData services. Use a dedicated integration identity rather than an employee's login.
+
+For systems managed with SAP GUI, administrators can use **SU01** to manage the user and **PFCG** to manage its roles. For S/4HANA Cloud Public Edition, use the supported communication-user and communication-arrangement setup for your APIs instead.
+
+Scope access to the required company codes, ledgers, cost centers, and profit centers. Keep the password in secure storage.
+
+## Agree on the services and data
+
+Review these services from the SAP connection guide with Concourse support. Their availability depends on your SAP edition and configuration; this list does not promise that every service is enabled in your connection.
+
+| OData service | Data to discuss |
+| --- | --- |
+| `API_JOURNALENTRYITEMBASIC_SRV` | Journal entry items through `A_JournalEntryItemBasic` |
+| `API_BUSINESS_PARTNER` | Business partners, customers, and suppliers |
+| `API_SALES_ORDER_SRV` | Sales orders |
+| `API_FINANCIALPLANDATA_SRV` | Financial planning data |
+| `API_COMPANYCODE_SRV` | Company codes and organizational data |
+
+For general ledger analysis, agree on the ledger, company code, fiscal year, account, cost and profit centers, and currency amounts required. SAP's Universal Journal, ACDOCA, contains these accounting dimensions; the OData API determines which fields the connection can read.
+
+## Complete setup with Concourse
+
+Once support confirms the configuration, prepare:
+
+| Detail | Value |
+| --- | --- |
+| API Server | The agreed HTTPS base URL, without a trailing slash |
+| Username | The dedicated integration user's login |
+| Password | The integration user's password, shared only through the agreed secure channel |
+| Data scope | Approved services, company codes, ledgers, and other restrictions |
+
+After setup, verify a known record and period. If you rotate the password or change service permissions, coordinate the corresponding connection update with Concourse support.

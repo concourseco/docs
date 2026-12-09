@@ -1,0 +1,116 @@
+---
+title: "Connect Workday Adaptive Planning"
+sidebarTitle: "Workday Adaptive Planning"
+description: "Register a certificate and API client for your Adaptive Planning integration user."
+---
+
+You need Workday administrator access, an Integration System User (ISU) with access to Adaptive Planning, and OpenSSL on a secure machine.
+
+Concourse uses JWT bearer authentication to obtain an Adaptive Planning access token. Prepare the certificate and API client before opening the connection form.
+
+## Generate a certificate and private key
+
+Run these commands in a secure directory. The first command asks for a passphrase and certificate details. Choose a validity period that follows your organization's policy; this example uses 365 days.
+
+```bash wrap
+openssl req -x509 -newkey rsa:2048 \
+	-keyout key.pem -out cert_workday.pem -days 365
+
+openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt \
+	-in key.pem -out privatekey_workday.key
+```
+
+The files have different purposes:
+
+| File | Use |
+| --- | --- |
+| `cert_workday.pem` | Public certificate to register in Workday |
+| `privatekey_workday.key` | PKCS8 private key to enter in the Concourse connection form |
+
+<Warning>
+The converted private key is unencrypted. Keep it in secure storage, restrict file access, and never commit it to version control or send it in a chat. Schedule rotation before the certificate expires.
+</Warning>
+
+## Register the public certificate
+
+1. In Workday, search for **Create x509 Public Key**.
+2. Name the key, for example `Concourse Integration`.
+3. Paste all of `cert_workday.pem` into **Certificate**, including its `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
+4. Click **OK**.
+
+<Frame caption="Find the public-key creation task in Workday.">
+  <img src="/images/connectors/workday-adaptive-planning-1.png" alt="Workday search result for Create x509 Public Key" />
+</Frame>
+
+<Frame caption="Register your own certificate. The screenshot shows an example certificate.">
+  <img src="/images/connectors/workday-adaptive-planning-2.png" alt="Workday Create x509 Public Key form with a certificate field" />
+</Frame>
+
+## Register an API client
+
+1. Search for **Register API Client** in Workday.
+2. Set **Grant Type** to **JWT Bearer Grant**.
+3. Set **Token Type** to **Bearer**.
+4. Add the **Adaptive Planning** scope.
+5. Associate the public key you registered.
+6. Complete the required fields and click **OK**.
+7. Save the **Client ID** and **Token Endpoint URL**.
+
+<Frame caption="Register an API client with JWT bearer authentication.">
+  <img src="/images/connectors/workday-adaptive-planning-3.png" alt="Workday Register API Client form" />
+</Frame>
+
+<Note>
+The example screenshots show a client with several scopes. For this connection, select the Adaptive Planning scope and only other scopes your administrator has approved.
+</Note>
+
+<Frame caption="The registered client shows its Client ID and token endpoint. Identifying values are obscured.">
+  <img src="/images/connectors/workday-adaptive-planning-4.png" alt="Workday API client details with grant type, certificate, scopes, and endpoint labels" />
+</Frame>
+
+## Give the integration user access
+
+1. Search for **Assign Users to User-Based Security Group**.
+2. Choose the security group that grants the required Adaptive Planning access.
+3. Add your ISU and click **OK**.
+4. Repeat for other required security groups.
+
+<Frame caption="Assign the integration user to the appropriate security group.">
+  <img src="/images/connectors/workday-adaptive-planning-5.png" alt="Workday Assign Users to User-Based Security Group form" />
+</Frame>
+
+Search for **Integration System Users** and confirm the exact username, such as `PublicAPIISU_Concourse`. Confirm that your user also appears in Adaptive Planning's user list.
+
+## Find the host and tenant
+
+The token endpoint has this format:
+
+```text
+https://HOST/ccx/oauth2/TENANT/token
+```
+
+Copy the hostname before `/ccx` into **Host**. Copy the value between `/oauth2/` and `/token` into **Tenant**. Don't use the REST API endpoint in place of the token endpoint.
+
+<Frame caption="View API Clients lists the token endpoint alongside the other endpoints.">
+  <img src="/images/connectors/workday-adaptive-planning-6.png" alt="Workday View API Clients screen with REST, token, and authorization endpoint labels" />
+</Frame>
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Workday Adaptive Planning**.
+3. Enter the following values and complete the connection form.
+
+| Field | Value |
+| --- | --- |
+| Host | Your Workday hostname, without `https://` |
+| Tenant | The tenant from the token endpoint |
+| Client ID | The registered API client's ID |
+| ISU Username | The exact Integration System User username |
+| Private Key | All of `privatekey_workday.key`, including its PEM header and footer |
+
+<Frame caption="Enter the Workday connection details and your PKCS8 private key.">
+  <img src="/images/connectors/workday-adaptive-planning-7.png" alt="Workday Adaptive Planning connection form with host, tenant, client ID, ISU username, and private key fields" />
+</Frame>
+
+Check the connection under **Your connectors**. If authentication fails, check the host, tenant, certificate expiry, key format, API scope, and ISU access. For help, contact [support@concourse.co](mailto:support@concourse.co) without including your private key.

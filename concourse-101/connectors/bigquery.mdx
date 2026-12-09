@@ -1,0 +1,116 @@
+---
+title: "Connect BigQuery"
+sidebarTitle: "BigQuery"
+description: "Use Workload Identity Federation and a Google service account for a support-assisted connection."
+---
+
+Concourse uses Workload Identity Federation to authenticate from AWS and impersonate a Google service account. This setup does not require a downloaded service account key.
+
+<Note>
+Contact [support@concourse.co](mailto:support@concourse.co) before starting. BigQuery setup is support-assisted. Concourse must provide its AWS account ID and the exact AWS role identity to trust.
+</Note>
+
+You need a Google Cloud administrator who can enable APIs, create workload identity pools and service accounts, and grant IAM roles. Run the commands in Cloud Shell or use the equivalent Google Cloud Console screens.
+
+## Set your project and enable APIs
+
+Replace `YOUR_PROJECT_ID` with the project that will contain the pool and service account.
+
+```bash wrap
+export PROJECT_ID="YOUR_PROJECT_ID"
+export POOL_NAME="aws-pool-concourse"
+export PROVIDER_NAME="aws-provider-concourse"
+export SERVICE_ACCOUNT="aws-service-account-concourse@$PROJECT_ID.iam.gserviceaccount.com"
+
+gcloud services enable \
+	iam.googleapis.com \
+	iamcredentials.googleapis.com \
+	sts.googleapis.com \
+	cloudresourcemanager.googleapis.com \
+	bigquery.googleapis.com \
+	--project="$PROJECT_ID"
+```
+
+## Create the workload identity pool
+
+```bash
+gcloud iam workload-identity-pools create "$POOL_NAME" \
+	--project="$PROJECT_ID" \
+	--location=global \
+	--display-name="AWS Pool for Concourse"
+```
+
+Share the project ID, project number, and pool name with Concourse so the team can confirm the AWS identity for your setup:
+
+```bash
+gcloud projects describe "$PROJECT_ID" --format="value(projectNumber)"
+```
+
+## Restrict the provider to Concourse's role
+
+Set the values provided by Concourse. `AWS_ROLE_MAPPING` is the assumed-role ARN without its session name, such as `arn:aws:sts::123456789012:assumed-role/concourse-role`. It is not the IAM role ARN with `iam::` and `role/`.
+
+```bash
+export AWS_ACCOUNT_ID="CONCOURSE_AWS_ACCOUNT_ID"
+export AWS_ROLE_MAPPING="CONCOURSE_ASSUMED_ROLE_ARN_WITHOUT_SESSION"
+
+gcloud iam workload-identity-pools providers create-aws "$PROVIDER_NAME" \
+	--project="$PROJECT_ID" \
+	--location=global \
+	--workload-identity-pool="$POOL_NAME" \
+	--account-id="$AWS_ACCOUNT_ID" \
+	--attribute-condition="attribute.aws_role == '$AWS_ROLE_MAPPING'"
+```
+
+This uses [Google's default AWS attribute mapping](https://docs.cloud.google.com/iam/docs/workload-identity-federation#mapping). The condition permits only the agreed role.
+
+## Create the service account and grant data access
+
+```bash
+gcloud iam service-accounts create aws-service-account-concourse \
+	--project="$PROJECT_ID" \
+	--display-name="Concourse BigQuery"
+
+gcloud projects add-iam-policy-binding "$PROJECT_ID" \
+	--member="serviceAccount:$SERVICE_ACCOUNT" \
+	--role="roles/bigquery.jobUser"
+```
+
+This grants permission to run query jobs in the project. If a different project pays for queries, grant **BigQuery Job User** there instead and tell Concourse which billing project to use.
+
+For each approved dataset, open it in BigQuery and select **Sharing > Permissions**. Add the service account as a principal with **BigQuery Data Viewer**. This grants access to the dataset's data without granting access to every dataset in the project.
+
+See [BigQuery's required query roles](https://docs.cloud.google.com/bigquery/docs/running-queries#required_roles) if your queries also reference views or tables in another project.
+
+## Allow only the Concourse role to impersonate the service account
+
+Use the project **number** where the pool was created, not the project ID:
+
+```bash wrap
+export PROJECT_NUMBER="$(gcloud projects describe "$PROJECT_ID" --format='value(projectNumber)')"
+
+gcloud iam service-accounts add-iam-policy-binding "$SERVICE_ACCOUNT" \
+	--project="$PROJECT_ID" \
+	--role="roles/iam.workloadIdentityUser" \
+	--member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/$POOL_NAME/attribute.aws_role/$AWS_ROLE_MAPPING"
+```
+
+<Warning>
+Don't grant impersonation to the entire pool with a wildcard. Keep both the provider condition and the service account binding restricted to the Concourse role.
+</Warning>
+
+## Complete setup with Concourse
+
+Get the provider resource name:
+
+```bash
+gcloud iam workload-identity-pools providers describe "$PROVIDER_NAME" \
+	--project="$PROJECT_ID" \
+	--location=global \
+	--workload-identity-pool="$POOL_NAME" \
+	--format="value(name)"
+```
+
+Send Concourse support the provider resource name, project number, project ID, pool and provider names, service account email, billing project, and approved datasets. Concourse uses the provider resource name to configure the federation audience.
+
+Ask support to verify authentication from Concourse and query an approved table. An access token generated by your own Google account does not prove that the AWS federation works.

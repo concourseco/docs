@@ -1,0 +1,143 @@
+---
+title: "Connect Amazon Redshift"
+sidebarTitle: "Amazon Redshift"
+description: "Use an IAM role and external ID to connect a cluster or serverless workgroup."
+---
+
+Concourse assumes an AWS IAM role in your account and requests temporary database credentials. You don't need to provide a database password or long-lived AWS access key.
+
+You need an AWS administrator to create the role and a Redshift administrator to grant database access.
+
+## Get the Concourse account and external ID
+
+1. In Concourse, open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Redshift**.
+3. Copy **Concourse AWS Account ID** and **External ID** from the setup dialog.
+
+Keep the dialog open. Use its external ID for this connection rather than copying one from another connection.
+
+## Create an IAM role
+
+In the AWS account that owns your cluster or workgroup, open **IAM > Roles > Create role**. Choose **Custom trust policy** and use this policy after replacing both placeholders:
+
+```json wrap
+{
+	"Version": "2012-10-17",
+	"Statement": [{
+		"Effect": "Allow",
+		"Principal": { "AWS": "arn:aws:iam::<CONCOURSE_AWS_ACCOUNT_ID>:root" },
+		"Action": "sts:AssumeRole",
+		"Condition": {
+			"StringEquals": { "sts:ExternalId": "<EXTERNAL_ID>" }
+		}
+	}]
+}
+```
+
+Name the role `ConcourseRedshiftRole` and save its **Role ARN**. Keep the `ExternalId` condition in the trust policy.
+
+## Allow temporary database credentials
+
+Attach the policy for your deployment type. Replace the placeholders with your own AWS region, account ID, and Redshift resource details.
+
+### Provisioned cluster
+
+```json wrap
+{
+	"Version": "2012-10-17",
+	"Statement": [{
+		"Effect": "Allow",
+		"Action": "redshift:GetClusterCredentials",
+		"Resource": [
+			"arn:aws:redshift:<REGION>:<YOUR_ACCOUNT_ID>:cluster:<CLUSTER_IDENTIFIER>",
+			"arn:aws:redshift:<REGION>:<YOUR_ACCOUNT_ID>:dbuser:<CLUSTER_IDENTIFIER>/concourse_service",
+			"arn:aws:redshift:<REGION>:<YOUR_ACCOUNT_ID>:dbname:<CLUSTER_IDENTIFIER>/<DATABASE_NAME>"
+		]
+	}]
+}
+```
+
+### Serverless workgroup
+
+```json wrap
+{
+	"Version": "2012-10-17",
+	"Statement": [{
+		"Effect": "Allow",
+		"Action": "redshift-serverless:GetCredentials",
+		"Resource": "arn:aws:redshift-serverless:<REGION>:<YOUR_ACCOUNT_ID>:workgroup/<WORKGROUP_ID>"
+	}]
+}
+```
+
+The policy uses the workgroup **ID**. The Concourse connection form uses the workgroup **name**.
+
+## Grant database access
+
+Run these commands in the database Concourse will query. Replace `<schema_name>` with an approved schema.
+
+### Provisioned cluster
+
+Create the database user and grant read access:
+
+```sql
+CREATE USER concourse_service PASSWORD DISABLE;
+GRANT USAGE ON SCHEMA <schema_name> TO concourse_service;
+GRANT SELECT ON ALL TABLES IN SCHEMA <schema_name> TO concourse_service;
+```
+
+### Serverless workgroup
+
+AWS derives the database user from the IAM role name. For `ConcourseRedshiftRole`, the user is `IAMR:ConcourseRedshiftRole`.
+
+Make an initial connection attempt from Concourse so that AWS creates the user. If discovery fails before grants are in place, confirm that the user exists, grant access, and retry.
+
+```sql
+SELECT usename FROM pg_user WHERE usename LIKE 'IAMR:%';
+
+GRANT USAGE ON SCHEMA <schema_name> TO "IAMR:ConcourseRedshiftRole";
+GRANT SELECT ON ALL TABLES IN SCHEMA <schema_name> TO "IAMR:ConcourseRedshiftRole";
+```
+
+<Note>
+Grant permissions to the IAM-derived user for serverless, even though the Concourse form also asks for a **DB user**. AWS determines the serverless username from the IAM role.
+</Note>
+
+### Future tables
+
+If new tables should be readable automatically, have each table owner configure default privileges. For a provisioned cluster:
+
+```sql
+ALTER DEFAULT PRIVILEGES FOR USER <table_owner> IN SCHEMA <schema_name>
+	GRANT SELECT ON TABLES TO concourse_service;
+```
+
+For serverless, replace the recipient with `"IAMR:ConcourseRedshiftRole"`. Default privileges affect future tables created by the specified owner, not existing tables or tables created by other owners.
+
+## Configure networking and connect
+
+Your endpoint must be reachable from Concourse. If you use a private VPC or IP restrictions, coordinate networking with your IT team and contact [support@concourse.co](mailto:support@concourse.co) for the current egress addresses.
+
+Return to the setup dialog, click **Continue**, and enter:
+
+| Field | Value |
+| --- | --- |
+| Deployment type | **Provisioned** or **Serverless** |
+| Role ARN | The role you created |
+| Host | The cluster or workgroup endpoint, without a URL scheme |
+| Port | Your endpoint's port, usually `5439` |
+| Database | The database Concourse should query |
+| DB user | `concourse_service` for provisioned; enter the IAM-derived username for serverless |
+| Region | The AWS region, such as `us-east-1` |
+| Cluster identifier or Workgroup name | The identifier for your deployment type |
+
+Click **Submit** and check that the expected schemas and tables are available.
+
+## Troubleshoot the connection
+
+| Problem | What to check |
+| --- | --- |
+| `AccessDenied` on `AssumeRole` | The trusted AWS account and external ID must match the values in Concourse. |
+| Database does not exist | Use a database in your namespace. A sample database visible in Query Editor might not be connectable through the endpoint. |
+| No tables or permission denied for a schema | Grant `USAGE` on the schema and `SELECT` on the tables to the actual connecting user. For serverless, check the `IAMR:` username. |
+| Connection times out | Check the endpoint, port, security groups, and network route. |

@@ -1,0 +1,83 @@
+---
+title: "Connect Snowflake"
+sidebarTitle: "Snowflake"
+description: "Create a dedicated service user with key-pair authentication and read access."
+---
+
+You need a Snowflake administrator who can create users and roles and grant access to the required warehouse, database, schemas, and tables.
+
+## Get your public key
+
+1. In Concourse, open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Snowflake**.
+3. Copy the public key shown in the setup dialog. Keep this dialog open while you configure Snowflake.
+
+Concourse creates the key pair. Add only the public key to Snowflake; you don't need to generate or send a private key.
+
+## Create a service user and role
+
+Run the following in Snowflake with the required administrative privileges. Replace `PUBLIC_KEY_BODY` with the public key from Concourse, without the PEM header, footer, or line breaks.
+
+```sql
+CREATE ROLE CONCOURSE_INTEGRATION_ROLE;
+
+CREATE USER CONCOURSE_SERVICE
+	TYPE = SERVICE
+	RSA_PUBLIC_KEY = 'PUBLIC_KEY_BODY'
+	DEFAULT_ROLE = CONCOURSE_INTEGRATION_ROLE;
+
+GRANT ROLE CONCOURSE_INTEGRATION_ROLE TO USER CONCOURSE_SERVICE;
+```
+
+A service user authenticates with the key pair. Don't set a password for this connection. See [Snowflake's key-pair authentication guide](https://docs.snowflake.com/en/user-guide/key-pair-auth) for key formatting and rotation.
+
+## Grant access to your data
+
+Replace the angle-bracket placeholders with your own object names. Grant access only to the warehouse and data Concourse should query.
+
+```sql
+GRANT USAGE ON WAREHOUSE <warehouse_name> TO ROLE CONCOURSE_INTEGRATION_ROLE;
+GRANT USAGE ON DATABASE <database_name> TO ROLE CONCOURSE_INTEGRATION_ROLE;
+GRANT USAGE ON SCHEMA <database_name>.<schema_name> TO ROLE CONCOURSE_INTEGRATION_ROLE;
+
+GRANT SELECT ON TABLE <database_name>.<schema_name>.<table_name>
+	TO ROLE CONCOURSE_INTEGRATION_ROLE;
+GRANT SELECT ON VIEW <database_name>.<schema_name>.<view_name>
+	TO ROLE CONCOURSE_INTEGRATION_ROLE;
+```
+
+If Concourse should read every table in an approved schema, use these grants instead of individual table grants:
+
+```sql
+GRANT SELECT ON ALL TABLES IN SCHEMA <database_name>.<schema_name>
+	TO ROLE CONCOURSE_INTEGRATION_ROLE;
+GRANT SELECT ON FUTURE TABLES IN SCHEMA <database_name>.<schema_name>
+	TO ROLE CONCOURSE_INTEGRATION_ROLE;
+```
+
+The future-table grant applies to tables created later. Omit it if you want to approve each new table separately.
+
+## Configure network access
+
+If you restrict inbound connections, ask [support@concourse.co](mailto:support@concourse.co) for the current Concourse egress IP addresses. Have your Snowflake administrator add them to an appropriate network policy for `CONCOURSE_SERVICE`.
+
+Don't replace an account-wide network policy without checking how other users and integrations depend on it.
+
+## Verify and finish the connection
+
+Check the role and key configuration:
+
+```sql
+SHOW GRANTS TO ROLE CONCOURSE_INTEGRATION_ROLE;
+DESCRIBE USER CONCOURSE_SERVICE;
+```
+
+Confirm that the user has an RSA public key configured. Then return to Concourse and click **Continue**.
+
+| Field | Value |
+| --- | --- |
+| User | `CONCOURSE_SERVICE` |
+| Role | `CONCOURSE_INTEGRATION_ROLE` |
+| Identifier (Id) | Your Snowflake account identifier, such as `organization-account` |
+
+Click **Submit**. Confirm that the connection can discover the expected tables. Keep the warehouse, database, schema, and table names available if Concourse support needs them to complete setup.

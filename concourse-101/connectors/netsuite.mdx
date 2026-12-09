@@ -1,0 +1,72 @@
+---
+title: "Connect NetSuite"
+sidebarTitle: "NetSuite"
+description: "Install Concourse for NetSuite and connect with token-based authentication."
+---
+
+You need NetSuite administrator access and permission to add a connector in Concourse.
+
+## Enable web services and token-based authentication
+
+1. In NetSuite, open **Setup > Company > Enable Features**.
+2. Select **SuiteCloud**.
+3. Under **SuiteTalk**, enable **SOAP Web Services** and **REST Web Services**.
+4. Under **Manage Authentication**, enable **Token-Based Authentication**.
+5. Click **Save**.
+
+<Frame caption="Enable the web services and authentication features in NetSuite.">
+  <img src="/images/connectors/netsuite-1.png" alt="NetSuite SuiteCloud settings with SOAP, REST, and token-based authentication enabled" />
+</Frame>
+
+## Install the SuiteApp
+
+1. Open **Customization > SuiteCloud Development > SuiteApp Marketplace**.
+2. Search for **Concourse for NetSuite**.
+3. Click **Install**.
+
+The SuiteApp adds a Concourse integration record and a custom **Concourse** role.
+
+<Note>
+This is a managed SuiteApp. If **Install** is unavailable, contact [support@concourse.co](mailto:support@concourse.co) to request access for your NetSuite account.
+</Note>
+
+## Assign the Concourse role
+
+1. Open **Setup > Users/Roles > Manage Users**.
+2. Select the user whose access the connection should use.
+3. Click **Edit**, then open **Access**.
+4. Add the **Concourse** role and save the user.
+
+Use a dedicated integration user where possible. Review the role's permissions and subsidiary restrictions with your NetSuite administrator.
+
+## Create an access token
+
+1. Open **Setup > Users/Roles > Access Tokens > New**.
+2. Select **Concourse for NetSuite** as the application.
+3. Select the user you configured and the **Concourse** role.
+4. Save the token.
+5. Copy the **Token ID** and **Token Secret** into your secure credential store.
+
+<Warning>
+Save the token credentials before leaving the page. Don't share them in email or chat.
+</Warning>
+
+<Frame caption="Choose the Concourse application, integration user, and role.">
+  <img src="/images/connectors/netsuite-2.png" alt="NetSuite access token form with application, user, role, and token name fields" />
+</Frame>
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **NetSuite**.
+3. Enter your NetSuite **Account ID**, **Token ID**, and **Token Secret**.
+4. If the form asks for a **Client ID** and **Client Secret**, obtain the approved integration credentials from Concourse support through a secure channel.
+5. Complete the connection form.
+
+Use the account ID for the environment you intend to connect. Production and sandbox accounts have different IDs. Your NetSuite administrator can confirm the ID in the account settings.
+
+<Frame caption="The NetSuite credential form. Enter your own account and token values.">
+  <img src="/images/connectors/netsuite-3.png" alt="NetSuite connection form with empty account, client, and token credential fields" />
+</Frame>
+
+Check the connection under **Your connectors**, then ask a question about a known NetSuite record. If data is missing, check the integration user's role and subsidiary access.

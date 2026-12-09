@@ -1,0 +1,63 @@
+---
+title: "Connect your systems"
+sidebarTitle: "Setup guides"
+description: "Prepare permissions and credentials for your company's connectors."
+---
+
+Use these guides when a connection needs setup in the source system. For finding an existing connection, requesting access, or using a source in chat, start with [Connectors](/concourse-101/core-concepts/integrations).
+
+## Before you connect
+
+Open **Connectors**, then **See all or add more**. Under **Data sources**, check **Your connectors** before you add another account. Find new sources under **Discover all connectors**.
+
+You need permission to add a connection in Concourse and permission to configure access in the source system. Some connectors need help from the Concourse team. If a connector offers **Talk to sales** instead of a connection form, use that option or contact [support@concourse.co](mailto:support@concourse.co).
+
+<Warning>
+Enter tokens, passwords, and private keys only in the connection form or a secure channel agreed with Concourse support. Don't put them in a chat, email, screenshot, or public document.
+</Warning>
+
+## Business systems
+
+<CardGroup cols={2}>
+  <Card title="NetSuite" icon="building-columns" href="/concourse-101/connectors/netsuite">
+    Install the SuiteApp and create an access token.
+  </Card>
+  <Card title="Salesforce" icon="cloud" href="/concourse-101/connectors/salesforce">
+    Check API access and authorize your account.
+  </Card>
+  <Card title="Rippling" icon="users" href="/concourse-101/connectors/rippling">
+    Create an API token with the read permissions you need.
+  </Card>
+  <Card title="Workday Adaptive Planning" icon="chart-line" href="/concourse-101/connectors/workday-adaptive-planning">
+    Register a certificate, API client, and integration user.
+  </Card>
+  <Card title="SAP S/4HANA" icon="building" href="/concourse-101/connectors/sap-s4hana">
+    Prepare OData access with your SAP administrator and Concourse support.
+  </Card>
+  <Card title="Oracle Fusion Cloud" icon="building" href="/concourse-101/connectors/oracle-fusion">
+    Review ERP and EPM connection requirements with Concourse support.
+  </Card>
+</CardGroup>
+
+## Data warehouses
+
+<CardGroup cols={2}>
+  <Card title="Snowflake" icon="snowflake" href="/concourse-101/connectors/snowflake">
+    Configure key-pair authentication and a read role.
+  </Card>
+  <Card title="Amazon Redshift" icon="database" href="/concourse-101/connectors/redshift">
+    Set up an IAM role for a provisioned cluster or serverless workgroup.
+  </Card>
+  <Card title="BigQuery" icon="database" href="/concourse-101/connectors/bigquery">
+    Set up Workload Identity Federation with Concourse support.
+  </Card>
+  <Card title="Databricks" icon="database" href="/concourse-101/connectors/databricks">
+    Prepare a service principal, token, and SQL warehouse access.
+  </Card>
+</CardGroup>
+
+## Check the connection
+
+After you connect, check the account under **Your connectors**. Resolve any connection error before you use its data. For sources that sync, wait for the initial sync to finish.
+
+Ask a small question about a known period and compare the answer with the source system. For a warehouse, check that the expected schemas and tables are available. See [Check an answer](/concourse-101/getting-started/transparent-by-design) for how to inspect the result.

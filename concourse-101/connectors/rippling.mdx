@@ -1,0 +1,63 @@
+---
+title: "Connect Rippling"
+sidebarTitle: "Rippling"
+description: "Create a Rippling API token for the employee and payroll data you want to use."
+---
+
+You need Rippling administrator access and the **API Tokens** app. If the app is unavailable, ask your Rippling account manager about API access.
+
+<Note>
+Rippling setup can require access from the Concourse team. Check the Rippling tile under **Discover all connectors** before creating credentials.
+</Note>
+
+## Create an API token
+
+1. In Rippling, open the **API Tokens** app.
+2. Create a token with a descriptive name, such as `Concourse Integration`.
+3. Enter a unique identifier and select the API version offered for your integration.
+4. Select the read scopes for the data Concourse should access.
+
+Use the following list to discuss access with your Rippling administrator. Available scope names depend on your account and API version; use the names shown in the token form.
+
+| Scope | Data |
+| --- | --- |
+| `workers.read` | Employee and worker records |
+| `custom-fields.read` | Custom field definitions and values |
+| `departments.read` | Departments |
+| `users.read` | User accounts |
+| `roles.read` | Roles |
+| `work-locations.read` | Work locations |
+| `levels.read` | Employee levels |
+| `compensation.read` | Compensation |
+| `payroll.read` | Payroll |
+| `time-off.read` | Leave and paid time off |
+| `time-tracking.read` | Time and attendance |
+| `benefits.read` | Benefits enrollment |
+| `company.read` | Company details |
+| `approvals.read` | Approval workflows |
+| `cost-centers.read` | Cost centers |
+| `groups.read` | Groups and teams |
+
+<Warning>
+Payroll and compensation scopes expose sensitive employee data. Grant only the scopes your team has approved. A token cannot grant access beyond its owner's permissions.
+</Warning>
+
+Create the token and save it securely before leaving the page. Rippling does not display the token again.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Rippling**.
+3. If a connection form is available, paste the token into **API Key** and complete the form. If the tile offers **Talk to sales**, use that option to arrange setup.
+
+<Frame caption="Enter the Rippling token in the connection form, not in a chat.">
+  <img src="/images/connectors/rippling-4.png" alt="Rippling connection form with an empty API Key field" />
+</Frame>
+
+## Check access and maintain the token
+
+Confirm that Rippling appears under **Your connectors**. Ask a question about data that the token owner can read. If a field is redacted or missing, check the token's scopes and the owner's permissions.
+
+Tokens are tied to the user who creates them and can expire or stop working when that user becomes inactive. Check the token's current status in Rippling if the connection stops working, then reconnect with a valid token.
+
+Contact [support@concourse.co](mailto:support@concourse.co) if authorization succeeds but the expected data remains unavailable. Don't include the token in your message.

@@ -42,6 +42,22 @@
         ]
       },
       {
+        "group": "Connector setup",
+        "pages": [
+          "concourse-101/connectors/overview",
+          "concourse-101/connectors/netsuite",
+          "concourse-101/connectors/salesforce",
+          "concourse-101/connectors/rippling",
+          "concourse-101/connectors/workday-adaptive-planning",
+          "concourse-101/connectors/sap-s4hana",
+          "concourse-101/connectors/oracle-fusion",
+          "concourse-101/connectors/snowflake",
+          "concourse-101/connectors/redshift",
+          "concourse-101/connectors/bigquery",
+          "concourse-101/connectors/databricks"
+        ]
+      },
+      {
         "group": "Common use cases",
         "pages": [
           "concourse-101/common-use-cases/monthly-close-support",

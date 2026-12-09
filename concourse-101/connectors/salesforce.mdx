@@ -1,0 +1,43 @@
+---
+title: "Connect Salesforce"
+sidebarTitle: "Salesforce"
+description: "Authorize Concourse to use your Salesforce account through OAuth."
+---
+
+You need a Salesforce organization with API access and a user with permission to access the records you want to analyze.
+
+## Check API access and permissions
+
+1. In Salesforce, open **Setup > Company Information** and check your edition.
+2. Ask your Salesforce administrator to confirm that API access is included and enabled for your user. Some editions require an add-on.
+3. Under **Setup > Profiles** or **Permission Sets**, check the user's object and field permissions.
+
+Common objects for sales analysis include:
+
+| Object | Data |
+| --- | --- |
+| `Opportunity` | Pipeline and deals |
+| `Account` | Companies and customers |
+| `OpportunityLineItem` | Products and line items on deals |
+| `Contact` | People associated with accounts |
+| `Lead` | Prospective customers |
+| `OpportunityFieldHistory` | Field changes, where history tracking is enabled |
+| `Case` | Support cases |
+
+Grant read access to the objects and fields you want Concourse to use. Salesforce sharing rules also determine which records the connected user can see.
+
+## Authorize the connection
+
+1. In Concourse, open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Salesforce**.
+3. In the Salesforce authorization window, sign in with the account you want to connect.
+4. Review the requested permissions and click **Allow**.
+5. Return to Concourse and check the account under **Your connectors**.
+
+You enter your password in Salesforce, not in Concourse. If you need a sandbox connection, contact [support@concourse.co](mailto:support@concourse.co) before you authorize it.
+
+## Check the connection
+
+Ask about a record the connected Salesforce user can see, such as an open opportunity. If a record or field is missing, check object permissions, field-level security, and record sharing in Salesforce.
+
+To revoke the authorization, open **Setup > Connected Apps OAuth Usage** in Salesforce. Reconnect in Concourse if you later want to restore access.

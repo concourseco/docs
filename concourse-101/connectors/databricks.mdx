@@ -1,0 +1,75 @@
+---
+title: "Connect Databricks"
+sidebarTitle: "Databricks"
+description: "Prepare a service principal and SQL warehouse for a support-assisted connection."
+---
+
+<Note>
+Databricks setup is support-assisted. Contact [support@concourse.co](mailto:support@concourse.co) before creating credentials. The current Concourse connector uses a personal access token (PAT), not an OAuth client ID and secret.
+</Note>
+
+You need a Databricks administrator who can create a service principal, assign it to a workspace, and grant access to a SQL warehouse and Unity Catalog data.
+
+## Create and assign a service principal
+
+1. In the Databricks account console, open **User management > Service principals**.
+2. Click **Add service principal** and name it `CONCOURSE_SERVICE`.
+3. Save the service principal's application ID.
+4. Open **Workspaces**, select the target workspace, and open **Permissions**.
+5. Add the service principal with the **User** role.
+
+## Create a token for the service principal
+
+Ask your Databricks administrator to create a PAT for the service principal using the [Databricks service principal token instructions](https://docs.databricks.com/aws/en/dev-tools/auth/pat).
+
+Choose an expiry that follows your organization's policy. Save the token in a secure credential store and record when it must be rotated.
+
+<Warning>
+Use a token belonging to the dedicated service principal, not a personal employee account. Send it only through the secure channel agreed with Concourse support.
+</Warning>
+
+## Grant Unity Catalog access
+
+In the target workspace's SQL editor, grant access to the catalog, schema, and tables you want Concourse to query. Replace `<service_principal_application_id>` with the service principal's application ID.
+
+```sql
+GRANT USE CATALOG ON CATALOG <catalog_name>
+	TO `<service_principal_application_id>`;
+GRANT USE SCHEMA ON SCHEMA <catalog_name>.<schema_name>
+	TO `<service_principal_application_id>`;
+GRANT SELECT ON TABLE <catalog_name>.<schema_name>.<table_name>
+	TO `<service_principal_application_id>`;
+```
+
+If every table in a schema is approved for access, grant `SELECT` on the schema instead:
+
+```sql
+GRANT SELECT ON SCHEMA <catalog_name>.<schema_name>
+	TO `<service_principal_application_id>`;
+
+SHOW GRANTS TO `<service_principal_application_id>`;
+```
+
+## Grant SQL warehouse access
+
+1. Open **SQL Warehouses** in the target workspace.
+2. Select the warehouse Concourse should use.
+3. Open its menu, then **Permissions**.
+4. Add the service principal with **Can use** permission.
+5. Under **Connection Details**, copy **Server Hostname** and **HTTP Path**.
+
+If your workspace restricts inbound traffic, ask Concourse support for the current egress IP addresses and add them to the appropriate allowlist.
+
+## Complete setup with Concourse
+
+Provide the following through the channel agreed with support:
+
+| Detail | Where to find it |
+| --- | --- |
+| Personal access token | The service principal token you created |
+| Server hostname | SQL warehouse connection details |
+| HTTP path | SQL warehouse connection details |
+| Catalog | The Unity Catalog catalog Concourse should use |
+| Schemas and tables | The data approved for access |
+
+After setup, check that Concourse can discover the approved tables and answer a question about known data. If authentication fails after rotation or expiry, replace the stored token with help from support.
