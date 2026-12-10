@@ -59,14 +59,19 @@ Save the token credentials before leaving the page. Don't share them in email or
 
 1. Open **Connectors > See all or add more**.
 2. Under **Data sources > Discover all connectors**, choose **NetSuite**.
-3. Enter your NetSuite **Account ID**, **Token ID**, and **Token Secret**.
-4. If the form asks for a **Client ID** and **Client Secret**, obtain the approved integration credentials from Concourse support through a secure channel.
-5. Complete the connection form.
+3. In the **Connect NetSuite** form, enter your **Account ID**, **Token ID**, and **Token Secret**.
+4. Click **Connect**.
 
-Use the account ID for the environment you intend to connect. Production and sandbox accounts have different IDs. Your NetSuite administrator can confirm the ID in the account settings.
+You don't need a client ID or client secret. Concourse adds the credentials of the Concourse for NetSuite application for you.
 
-<Frame caption="The NetSuite credential form. Enter your own account and token values.">
-  <img src="/images/connectors/netsuite-3.png" alt="NetSuite connection form with empty account, client, and token credential fields" />
+Your Account ID is under **Setup > Company > Company Information** in NetSuite. Production and sandbox accounts have different IDs, such as `1234567` and `1234567_SB1`, so use the ID of the account the token belongs to.
+
+<Frame caption="The Connect NetSuite form asks only for your account ID and access token.">
+  <img src="/images/connectors/netsuite-3.png" alt="Connect NetSuite form with empty Account ID, Token ID, and Token Secret fields" />
 </Frame>
 
-Check the connection under **Your connectors**, then ask a question about a known NetSuite record. If data is missing, check the integration user's role and subsidiary access.
+NetSuite checks the token when you click **Connect**. The connection shows as connecting for a few seconds, then appears under **Your connectors**.
+
+If the form says NetSuite rejected your details, check that the token was created for the **Concourse for NetSuite** application and that the Account ID matches the token's account. If it says NetSuite is still checking, wait a minute before you connect again.
+
+Once connected, ask a question about a known NetSuite record. If data is missing, check the integration user's role and subsidiary access.
