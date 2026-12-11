@@ -1,0 +1,59 @@
+---
+title: "Connect BILL"
+sidebarTitle: "BILL"
+description: "Create a BILL app and connect Concourse with its client ID and client secret."
+---
+
+Connect your BILL organization with a client ID and client secret created by a BILL administrator. Concourse's BILL tools read data without creating, editing, approving, or paying records.
+
+<Note>
+Use this guide when Concourse offers the **Client ID** and **Client secret** connection form for BILL. If that form is not available, contact [support@concourse.co](mailto:support@concourse.co). An older BILL connection does not carry over to this sign-in method.
+</Note>
+
+## Check access before you connect
+
+You need permission to add a connector in Concourse and an admin role in at least one active BILL product: Accounts Payable, Accounts Receivable, or Spend & Expense. BILL must have OAuth client credentials enabled for your organization.
+
+The connection inherits the BILL product permissions of the person who creates the app. Check that this person can access the records you want Concourse to read. This setup connects an individual organization, not an Accountant Console or partner account.
+
+## Create an app in BILL
+
+1. Sign in to your production BILL account and select the organization you want to connect.
+2. In the upper-right corner, select your **Profile** icon, then **Connected apps**.
+3. Select **Create app**.
+4. Choose **Accounting data access** and select the terms of service checkbox.
+5. Select **Create app** to generate the client ID and client secret.
+6. Save both values in your password manager before selecting **Done**. BILL shows the client secret only once.
+
+Use **Accounting data access** rather than **Full access to my BILL org(s)**. Accounting data access excludes payment creation and funding account updates, but it is not a read-only credential. Concourse limits its BILL tools to reads.
+
+<Warning>
+Enter the client secret only in Concourse's connection form. Do not paste it into chat, email, a screenshot, or a support ticket. Use production credentials for this connector; sandbox credentials do not work with production BILL.
+</Warning>
+
+## Connect BILL in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, find **Bill** and select **Connect**. You can also use a **Connect Bill** card in chat.
+3. Paste the client ID into **Client ID** and the client secret into **Client secret**.
+4. Select **Connect** and wait for Concourse to check the credentials.
+5. Check the account under **Your connectors**.
+
+You do not need to generate or paste an access token. Concourse handles tokens using the client ID and secret.
+
+## Check the connection
+
+Ask Concourse to find a bill you can see in BILL, using its number or vendor name. Compare the amount, due date, and payment status with BILL. These tools read BILL when you ask; there is no initial data sync to wait for.
+
+You can read bills, recurring bills, vendors, vendor credits, outgoing payments, invoices, customers, and the chart of accounts. Spend & Expense access also supports card transactions, budgets, and reimbursements. Available data depends on your BILL products and the app creator's permissions.
+
+## Resolve connection problems
+
+- If **Create app** is missing in BILL, check your admin role and whether your organization has OAuth client credentials enabled. Contact Concourse support if you cannot confirm eligibility.
+- If Concourse rejects the credentials, copy both values again and confirm they belong to the same active production BILL app. Do not use a BILL account password, developer key, or sync token in these fields.
+- If a connection succeeds but a tool cannot read data, check the app creator's permissions for that BILL product. Avoid granting full access just to troubleshoot a failed read.
+- If BILL asks you to reconnect, use Concourse's reconnect action and enter the current client ID and secret. BILL client secrets expire after two years. Replace them before expiry or immediately if exposed.
+
+To revoke access, open **Profile > Connected apps** in BILL and deactivate the app used for Concourse. Deactivation is permanent and invalidates its credentials and tokens. Create a new app if you want to connect again.
+
+See BILL's [client credentials guide](https://developer.bill.com/docs/oauth-client-credentials) for credential setup and its [scope capabilities](https://developer.bill.com/docs/oauth-api-scope-capabilities) for access details.

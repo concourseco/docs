@@ -45,6 +45,7 @@
         "group": "Connector setup",
         "pages": [
           "concourse-101/connectors/overview",
+          "concourse-101/connectors/bill",
           "concourse-101/connectors/netsuite",
           "concourse-101/connectors/salesforce",
           "concourse-101/connectors/rippling",
