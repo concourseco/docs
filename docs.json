@@ -78,7 +78,7 @@
           "concourse-101/connectors/slack",
           "concourse-101/connectors/microsoft-teams",
           "concourse-101/connectors/workflow-email",
-          "concourse-101/connectors/sign-in-admin-settings"
+          "concourse-101/connectors/troubleshooting"
         ]
       },
       {
@@ -114,7 +114,8 @@
     { "source": "/concourse-101/integrations", "destination": "/concourse-101/core-concepts/integrations" },
     { "source": "/concourse-101/connectors/rippling", "destination": "/concourse-101/connectors/overview" },
     { "source": "/concourse-101/core-concepts/report", "destination": "/concourse-101/core-concepts/workflows" },
-    { "source": "/concourse-101/core-concepts/prompt-library", "destination": "/concourse-101/core-concepts/memories" }
+    { "source": "/concourse-101/core-concepts/prompt-library", "destination": "/concourse-101/core-concepts/memories" },
+    { "source": "/concourse-101/connectors/sign-in-admin-settings", "destination": "/concourse-101/connectors/troubleshooting" }
   ],
   "contextual": { "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"] },
   "footer": {

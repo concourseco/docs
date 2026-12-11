@@ -1,0 +1,145 @@
+---
+title: "Connector troubleshooting"
+sidebarTitle: "Troubleshooting"
+description: "Fix sign-in failures and missing data for connectors you sign in to with your own account."
+---
+
+Most connectors need only a sign-in: open **Connectors > See all or add more**, choose the connector, and sign in with your own account. If sign-in fails or data is missing, find the connector below. The fix is usually a role, a permission, or an admin setting in the vendor's system.
+
+Concourse sees only what your account can see in the vendor's system.
+
+## Airwallex
+
+**Sign-in fails.** Only users with the **Owner**, **Admin**, or **Finance Admin** role can sign in. If the person who connected later loses that role, the connection stops working; connect again with a user who has it. To revoke access, disconnect the AgentOS MCP connector under **Integrations** in Airwallex.
+
+Official setup guide: [Airwallex AgentOS](https://www.airwallex.com/docs/developer-tools/ai/agentos).
+
+## Amplitude
+
+**Sign-in is refused.** An admin may have blocked MCP under **Settings > Content Access > Model Context Protocol (MCP)**.
+
+**Concourse can read but not change data.** You need the **Use MCP (write)** project permission. Reading needs **Use MCP (read)**.
+
+**Your data is in the EU.** Concourse connects to Amplitude's US region. Contact [support@concourse.co](mailto:support@concourse.co).
+
+Official setup guide: [Amplitude MCP](https://amplitude.com/docs/amplitude-ai/amplitude-mcp).
+
+## Deel
+
+**Sign-in fails with a 403 error.** Your Deel organization needs a completed Customer Due Diligence check and API access. Contact your Deel representative.
+
+Official setup guide: [Deel MCP authorization](https://developer.deel.com/mcp/authorization).
+
+## Fathom
+
+This is Fathom HQ, the financial reporting product.
+
+**Sign-in fails.** Advisor, Editor, Client, and Viewer users need the **Fathom MCP** permission; an admin turns it on under **External Connectivity > Fathom MCP**. Sign in with your Fathom username and password, because single sign-on isn't supported.
+
+**Data from another organisation is missing.** Each connection covers one Fathom organisation. Connect each one separately.
+
+Official setup guide: [Connect to Fathom's MCP server with OAuth](https://support.fathomhq.com/en/articles/18554804-use-oauth-to-connect-to-fathom-s-mcp-server).
+
+## Finta
+
+**Sign-in fails.** You need the **API access: Manage** permission and view access to at least one area.
+
+**Requests stop working partway through the month.** Your plan caps monthly tool calls: Formation 10, Startup 300, Growth 30,000, Enterprise unlimited.
+
+Official setup guide: [Finta MCP permissions and limits](https://www.finta.com/docs/mcp/permissions-and-limits).
+
+## Granola
+
+**Enterprise workspace members can't connect.** MCP is off until an admin turns it on under **Settings > Workspace > General > Apps & connectors > MCP access**, for **Personal notes**, **Public notes**, or both.
+
+**Older notes are missing.** The free plan covers only the last 30 days.
+
+Official setup guide: [Granola MCP](https://docs.granola.ai/help-center/sharing/integrations/mcp).
+
+## Gusto
+
+**Sign-in fails.** Only a Gusto **primary admin** or **global (full) admin** can connect.
+
+Official setup guide: [Gusto MCP](https://gusto.com/product/integrations/gusto_mcp).
+
+## Klaviyo
+
+**Sign-in fails.** Only users with the **Owner**, **Admin**, or **Manager** role can connect.
+
+**Another account's data is missing.** Each connection covers one Klaviyo account.
+
+Official setup guide: [Connect to the Klaviyo MCP server](https://developers.klaviyo.com/en/docs/connect_to_the_klaviyo_mcp_server).
+
+## Linear
+
+**Sign-in waits for approval or is refused.** Your workspace has third-party application approvals turned on under **Settings > Administration > Security**. An admin approves Concourse under **Settings > Applications**.
+
+Official setup guide: [Third-party application approvals](https://linear.app/docs/third-party-application-approvals).
+
+## Mercury
+
+**Sign-in fails.** You need the **Use Mercury via MCP** permission. Ask an admin to move you to a role that has it. Changing your role disconnects your AI tools, so connect again afterwards.
+
+**Books data is missing.** Books tools need a Books subscription.
+
+To revoke access, open **Settings > Agent Controls**, select the connection, then **Disconnect**.
+
+Official setup guide: [Connecting Mercury MCP](https://docs.mercury.com/docs/connecting-mercury-mcp).
+
+## monday.com
+
+**Sign-in is refused.** An account admin may have turned off **Allow external AI agents to access your monday.com account data** or **Public Hosted MCP** under **Administration > AI governance > AI permissions > AI Connectors**. Viewers can't connect, and guests only on Enterprise.
+
+Official setup guide: [monday.com MCP](https://support.monday.com/hc/en-us/articles/35696101067154).
+
+## Notion
+
+**Sign-in is refused on Enterprise.** Your workspace allows approved clients only. A workspace owner approves Concourse under **Settings > Notion MCP > Manage workspace clients > Add approved MCP client**.
+
+Official setup guide: [Notion MCP](https://www.notion.com/help/notion-mcp).
+
+## Pleo
+
+**Sign-in fails.** MCP is off by default and must be in your plan. A Pleo admin turns it on for each entity under **Settings > General > Pleo AI**, with **Pleo MCP access**, and can switch **AI access** on or off for each person.
+
+Official setup guide: [Pleo MCP access and permissions](https://developers.pleo.io/docs/current/pleo-mcp/get-started/access-and-permissions).
+
+## Productive
+
+**Sign-in fails.** An admin turns on AI under **Settings > AI > Turn on AI**. Productive's docs list MCP on the Ultimate plan; check with Productive if you're on another plan.
+
+**Another organization's data is missing.** Each connection covers one organization.
+
+Official setup guide: [Productive MCP server](https://help.productive.io/en/articles/14817386-mcp-server).
+
+## Puzzle
+
+**A company's data is missing.** You need **Full access** or **Partial access** to that company, and AI must be on for it. To turn AI on, open **Chat** in Puzzle, send a message, and select **Allow**.
+
+**Concourse can't change your books.** On the free plan, Concourse can only view your books after a grace period. Write access is also set per connection under **Settings > Connected apps**.
+
+Official setup guide: [Set up Puzzle MCP](https://help.puzzle.io/en/articles/15331316-how-to-setup-your-puzzle-mcp).
+
+## Ramp
+
+**You can't connect, or you only see your own data.** Custom roles can't connect unless an admin adds **Manage connections to Ramp via MCP, CLI and other AI connectors** to the role under **Settings > Roles and permissions**. Accounting and Employee roles see only their own data.
+
+**The connection stopped working.** Ramp connections expire after 30 days. Connect again. To revoke one, open **Settings > Developer > Connected AI tools**.
+
+Official setup guide: [Managing connected AI tools](https://support.ramp.com/managing-connected-ai-tools).
+
+## Tableau
+
+**You use Tableau Server.** Only Tableau Cloud works.
+
+**Your site uses IP filtering.** Contact [support@concourse.co](mailto:support@concourse.co) before you connect.
+
+**Another site's data is missing.** Each connection covers one site.
+
+Official setup guide: [Hosted Tableau MCP](https://tableau.github.io/tableau-mcp/docs/hosted-tableau-mcp).
+
+## Teamwork.com
+
+**Sign-in fails.** MCP is included on paid plans, but an account administrator must turn it on under **Settings > AI**.
+
+Official setup guide: [Teamwork.com MCP](https://www.teamwork.com/ai/mcp).
