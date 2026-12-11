@@ -55,7 +55,11 @@
           "concourse-101/connectors/snowflake",
           "concourse-101/connectors/redshift",
           "concourse-101/connectors/bigquery",
-          "concourse-101/connectors/databricks"
+          "concourse-101/connectors/databricks",
+          "concourse-101/connectors/abacum",
+          "concourse-101/connectors/brex",
+          "concourse-101/connectors/carta",
+          "concourse-101/connectors/stripe"
         ]
       },
       {

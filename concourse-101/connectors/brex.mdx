@@ -1,0 +1,41 @@
+---
+title: "Connect Brex"
+sidebarTitle: "Brex"
+description: "Have a Brex admin turn on Brex in AI assistants, then sign in with your Brex account."
+---
+
+A Brex account admin or card admin must complete two one-time steps before anyone can connect. After that, each person connects their own Brex account.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Brex account admin or card admin | Accepts the Developer API agreement and turns on Brex in AI assistants. |
+| Each person who connects | Signs in to Brex from Concourse and approves the requested permissions. |
+| Concourse | Nothing. Concourse registers with Brex automatically, so you don't create an app or an API token. |
+
+## Turn on Brex in AI assistants
+
+1. In the Brex dashboard, open **Settings > Developer** and accept the Developer API agreement.
+2. Turn on **Brex in AI assistants**. Brex's developer guide puts it under **Settings > Beta features**. Brex's help center puts it under **Settings > Early access**. Use the one your dashboard shows.
+
+Once both are done, anyone in your Brex account can connect with their own login.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Brex**.
+3. In the sign-in window, sign in to Brex with your work email and approve the requested permissions.
+4. Return to Concourse and check that Brex appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+## Check access
+
+Ask about a recent expense you can see in Brex. The answer should match the Brex dashboard.
+
+Your Brex role decides what Concourse can see and change. Some company-wide spend questions need an account admin or card admin. Some tools depend on Brex products your account may not have, such as Bill Pay or Brex Travel. Brex never returns full card numbers, CVVs, or expiration dates.
+
+To revoke access, open **Settings > Personal settings > Connected integrations** in Brex.
+
+Sources: [Brex MCP](https://developer.brex.com/docs/mcp) and [Using Brex in AI apps](https://www.brex.com/support/using-brex-in-ai-apps).

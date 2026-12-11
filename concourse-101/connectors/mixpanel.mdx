@@ -1,0 +1,47 @@
+---
+title: "Connect Mixpanel"
+sidebarTitle: "Mixpanel"
+description: "Turn on Mixpanel MCP for your organization if it's off, then sign in with your Mixpanel account."
+---
+
+Each person connects their own Mixpanel account. Concourse sees only the projects that account can see.
+
+<Note>
+Concourse connects to Mixpanel's US data center. If your Mixpanel organization is hosted in the EU or India, contact [support@concourse.co](mailto:support@concourse.co) before you connect.
+</Note>
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Mixpanel organization admin | Turns on MCP if it's off. |
+| Each person who connects | Signs in to Mixpanel from Concourse. |
+| Concourse | Nothing. Concourse registers with Mixpanel automatically, so you don't create an app or a service account. |
+
+## Turn on Mixpanel MCP
+
+MCP is on by default for free and Growth accounts created after August 1, 2026. For every other account, an organization admin turns it on:
+
+1. In Mixpanel, open **Settings > Org > AI Settings**. Some Mixpanel pages name **Settings > Org > Overview** instead; use the one your account shows.
+2. Turn on MCP.
+
+The change can take up to 15 minutes. Free plans can hit Mixpanel's query limits.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Mixpanel**.
+3. In the sign-in window, sign in to Mixpanel and approve access.
+4. Return to Concourse and check that Mixpanel appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+## Check access
+
+Ask Concourse to list your Mixpanel projects. The list should match the projects you can open in Mixpanel.
+
+If you see "MCP access is not enabled for this project", ask your organization admin to turn on MCP. If sign-in fails, check that your account can access at least one project.
+
+Concourse can also change Mixpanel content, such as dashboards, with your permissions. Mixpanel records each change in your audit log under your account.
+
+Source: [Mixpanel MCP Server](https://docs.mixpanel.com/docs/mcp).

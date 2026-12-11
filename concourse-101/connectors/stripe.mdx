@@ -1,0 +1,45 @@
+---
+title: "Connect Stripe"
+sidebarTitle: "Stripe"
+description: "Make sure MCP access is on for your Stripe team, then sign in with your Stripe account."
+---
+
+Each person connects their own Stripe user account. A Stripe administrator controls whether anyone on the team can connect.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Stripe administrator | Checks that MCP access is on, for live mode, sandboxes, or both. |
+| Each person who connects | Signs in to Stripe from Concourse and chooses the accounts and permissions to grant. |
+| Concourse | Nothing. You don't create an app or an API key. |
+
+## Check MCP access in Stripe
+
+1. A Stripe administrator opens [MCP and CLI access](https://dashboard.stripe.com/settings/mcp-and-cli-access) in the Stripe Dashboard.
+2. Turn on MCP access for live mode, sandboxes, or both. Each is set separately.
+
+If your company manages your network, your IT team may also need to allow `mcp.stripe.com`.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Stripe**. If Concourse asks whose account to connect, choose **Your own account**.
+3. In the Stripe consent window, sign in and choose the live mode accounts or sandboxes to grant. You can set different permissions for each.
+4. Return to Concourse and check that Stripe appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+## Check access
+
+Ask about a recent payment or customer you can see in Stripe. The answer should match the Stripe Dashboard.
+
+<Note>
+Stripe ends each sign-in 14 days after you authorize it, even if you use it every day. After that, reconnect Stripe in **Connectors**.
+</Note>
+
+Stripe may ask you to approve some actions in the Dashboard before they run. That approval is separate from Concourse.
+
+To revoke access, open your [Stripe user settings](https://dashboard.stripe.com/settings/user), find the session under **OAuth sessions**, and select **Revoke access**. Administrators can revoke other people's sessions under [Team and security](https://dashboard.stripe.com/settings/team).
+
+Source: [Stripe MCP](https://docs.stripe.com/mcp).

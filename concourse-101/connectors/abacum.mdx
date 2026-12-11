@@ -1,0 +1,40 @@
+---
+title: "Connect Abacum"
+sidebarTitle: "Abacum"
+description: "Turn on Abacum MCP for your organization, then sign in with your Abacum account."
+---
+
+Abacum MCP is a paid Abacum feature. Your organization must have it turned on before anyone can connect. Each person then connects their own Abacum account.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your Abacum customer success manager | Turns on MCP for your organization. |
+| An Abacum Super Admin | Turns on the server in **Settings > Connections & API**. |
+| Each person who connects | Signs in to Abacum from Concourse. Admins, Super Admins, and Members can connect. |
+| Concourse | Nothing. Concourse registers with Abacum automatically, so you don't create an app or share a client ID. |
+
+## Turn on Abacum MCP
+
+1. Ask your Abacum customer success manager to turn on MCP for your organization.
+2. A Super Admin opens **Settings > Connections & API** in Abacum and turns on the server.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Abacum**.
+3. In the sign-in window, sign in to Abacum and approve access. Approve changes too if you want Concourse to edit data. A connection approved for reading only can't change data.
+4. Return to Concourse and check that Abacum appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+## Check access
+
+Ask for a list of your Abacum models. The answer should match what you see in Abacum.
+
+Concourse sees only what your Abacum role allows. Members see the Space tables and input tables in their Spaces. Admins and Super Admins also see models, variables, scenarios, and datasets.
+
+A connection works in one Abacum organization. If you work in several, connect again after you switch. If a Super Admin turns the server off, every connection stops and each person must connect again after it's turned back on.
+
+Source: [Connect AI to Abacum](https://developer.abacum.ai/guides/connect-ai-to-abacum).
