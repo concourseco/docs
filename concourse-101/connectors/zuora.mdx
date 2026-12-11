@@ -1,0 +1,75 @@
+---
+title: "Connect Zuora"
+sidebarTitle: "Zuora"
+description: "A Zuora OneID admin turns on Zuora AI and creates an MCP client. Then you add Zuora as a custom MCP server with its client ID and secret."
+---
+
+Zuora isn't in the Concourse catalog. You add it as a custom MCP server once for your company, using an OAuth client your Zuora admin creates. After that, each person signs in with their own OneID account.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Zuora OneID Organization Administrator | Turns on Zuora AI for your tenants and creates an MCP client in OneID. |
+| One person at your company | Adds Zuora in Concourse with the client ID and client secret. |
+| Everyone else | Selects **Connect** on the Zuora card and signs in with their own OneID account. |
+| Concourse | Nothing. |
+
+## Turn on Zuora AI
+
+1. In the OneID console, go to **Admin Console > AI**.
+2. Find the tenant and select **Enable**.
+3. Set the AI permission level. **Read-Only** lets Concourse read data. Choose a level that allows writes only if Concourse should be able to change Zuora data.
+
+For Billing and Revenue (OTR) tenants, turn on Zuora AI on both the Billing tenant and the Revenue tenant.
+
+## Create an MCP client
+
+1. In OneID, go to **Settings > Manage OAuth 2.0 Clients** and select **+ New**.
+2. Fill in the client:
+
+| Field | Value |
+| --- | --- |
+| **Client Name** | A name you'll recognize, such as `Concourse` |
+| **Authorization Grant Type** | **Authorization Code** |
+| **Type** | **MCP Client** |
+| **Application Type** | **Billing** for Billing-only tenants. **Revenue** for Revenue-only or Billing and Revenue (OTR) tenants. |
+| **Redirect URI** | `https://app.concourse.co/oauth/connector` |
+
+3. Select **Save**, then copy the **Client ID** and **Client Secret**. Zuora shows them only once.
+
+Create a new client for Concourse. Older Billing OAuth clients and standard Revenue OAuth clients don't work with Zuora's MCP server.
+
+## Find your server URL
+
+Use the Zuora MCP endpoint for your environment:
+
+| Environment | Server URL |
+| --- | --- |
+| US Production Cloud 1 | `https://na.zuora.com/mcp` |
+| US Production Cloud 2 | `https://zuora.com/mcp` |
+| EU Production | `https://eu.zuora.com/mcp` |
+| AP Production | `https://ap.zuora.com/mcp` |
+
+Sandbox environments have their own endpoints. See Zuora's list below.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. At the end of **Discover all connectors**, choose **Add server** under **Custom MCP server**.
+3. Enter `Zuora` as the **Name** and your server URL as the **Server URL**.
+4. Under **Sign in with**, choose **Client ID**. Concourse shows the redirect URI your admin used.
+5. Paste the **Client ID** and **Client secret**, then select **Connect**.
+6. Sign in to OneID in the window that opens, and check that Zuora appears under **Your connectors**.
+
+Concourse saves the client for your whole company and never shows the secret again. Colleagues select **Connect** on the Zuora card and sign in with their own OneID account.
+
+If you mistyped the secret, add the server again with the right one. This only works until someone has finished signing in. After that, Concourse refuses a different client.
+
+Add Zuora from the Connectors page. When chat offers to add a server, it can't take a client ID.
+
+## Check access
+
+Ask about a recent invoice or subscription and compare the answer with Zuora. Concourse sees only what the signed-in user can see, within the tenant's AI permission level.
+
+Official setup guides: [Enable Zuora AI](https://docs.zuora.com/en/zuora-ai/zuora-mcp-server/zuora-mcp-server/configure-zuora-remote-mcp-server/enable-zuora-ai), [Create OAuth 2.0 credentials for remote MCP client](https://docs.zuora.com/en/zuora-ai/zuora-mcp-server/zuora-mcp-server/configure-zuora-remote-mcp-server/create-oauth-2.0-credentials-for-remote-mcp-client), and [Identify your MCP server endpoint](https://docs.zuora.com/en/zuora-ai/zuora-mcp-server/zuora-mcp-server/configure-zuora-remote-mcp-server/identify-your-mcp-server-endpoint).
