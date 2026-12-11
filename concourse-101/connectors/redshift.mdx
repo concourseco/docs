@@ -141,3 +141,5 @@ Click **Submit** and check that the expected schemas and tables are available.
 | Database does not exist | Use a database in your namespace. A sample database visible in Query Editor might not be connectable through the endpoint. |
 | No tables or permission denied for a schema | Grant `USAGE` on the schema and `SELECT` on the tables to the actual connecting user. For serverless, check the `IAMR:` username. |
 | Connection times out | Check the endpoint, port, security groups, and network route. |
+
+Official setup guides: [Using IAM authentication to generate database user credentials](https://docs.aws.amazon.com/redshift/latest/mgmt/generating-user-credentials.html) and, for serverless workgroups, [GetCredentials](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_GetCredentials.html).
