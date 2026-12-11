@@ -73,6 +73,7 @@
           "concourse-101/connectors/atlassian",
           "concourse-101/connectors/hubspot",
           "concourse-101/connectors/workiva",
+          "concourse-101/connectors/help-scout",
           "concourse-101/connectors/google-drive",
           "concourse-101/connectors/sharepoint",
           "concourse-101/connectors/slack",

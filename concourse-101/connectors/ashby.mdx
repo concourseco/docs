@@ -1,0 +1,42 @@
+---
+title: "Connect Ashby"
+sidebarTitle: "Ashby"
+description: "Have an Ashby Organization Admin turn on the MCP Server, then sign in with your own Ashby account."
+---
+
+Each person connects their own Ashby account. Concourse sees only what that user can see in Ashby. Ashby's MCP server is in beta, so its tools may change without notice.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your Ashby Organization Admin | Turns on the MCP Server opt-in feature for your organization. |
+| Each person who connects | Signs in to Ashby from Concourse and approves access. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Before you connect
+
+- **Plan:** the MCP server is available on the Foundations, Legacy Plus, Plus, and Enterprise plans. It isn't available to Analytics-only organizations.
+- **Organization setting:** an Organization Admin turns on **MCP Server** under **Admin > Organization Setup > Opt-In Features**.
+- **User access:** only users with **Elevated Access** can connect.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Ashby**.
+3. In the sign-in window, sign in to Ashby with your own account if prompted, then select **Approve**.
+4. Check that Ashby appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+<Warning>
+Ashby's MCP server can create candidates, add notes, and move applications between stages. Moving an application to **Archived** cancels the candidate's upcoming interviews by default, closes unscheduled interview requests, and runs the stage's automatic activities, such as sending an archive email. Review these actions before you approve them.
+</Warning>
+
+## Check access
+
+Ask Concourse what interviews you have this week, and compare the answer with Ashby.
+
+To stop everyone connecting, an Organization Admin turns off **MCP Server** under **Opt-In Features**.
+
+Official setup guide: [Ashby MCP Server (Beta)](https://docs.ashbyhq.com/ashby-mcp-server-beta).
