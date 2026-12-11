@@ -1,0 +1,34 @@
+---
+title: "Connect workflow email"
+sidebarTitle: "Workflow email"
+description: "Get a Concourse inbox address and forward mail or add it to a Google Group."
+---
+
+Concourse gives you an inbox address. Mail you send or forward to it becomes searchable in Concourse, including attachments. Only mail received after setup is available.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Concourse member who can manage connectors | Creates the inbox address. |
+| A Google Group owner or mailbox owner | Forwards mail to the address. |
+| Your IT admin | Allows forwarding outside your company, if it's blocked. |
+| Concourse | Nothing. |
+
+## Create the address
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Workflow email**.
+3. Under **Forwarded email**, select **Set up**.
+4. Enter a **Name**, such as `AR Inbox`, and select **Next**. Use this name in agents to pick this inbox.
+5. Copy the address on **Your inbox is ready**. It ends in `@agent.concourse.co`.
+
+## Send mail to the address
+
+- **Google Groups:** add the address as a member. In Google Workspace, the group must allow external members.
+- **Gmail:** create a filter that forwards matching mail to the address. Gmail first sends a confirmation code to the address. Contact [support@concourse.co](mailto:support@concourse.co) to get it.
+- **Outlook or Microsoft 365:** add a forwarding rule. Your IT admin may need to allow forwarding outside your company.
+
+## Check access
+
+Send a test email to the address, then ask Concourse about it.

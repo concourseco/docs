@@ -1,0 +1,37 @@
+---
+title: "Connect Campfire"
+sidebarTitle: "Campfire"
+description: "Create a Campfire API user and key, then paste the key into Concourse."
+---
+
+Concourse reads Campfire through an API key that belongs to a Campfire API user.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Campfire user who can create API users | Creates the API user and its key. |
+| A Concourse member who can manage connectors | Pastes the key into Concourse. |
+| Concourse | Nothing. |
+
+## Create an API key
+
+1. In Campfire, open **Settings > API Keys**.
+2. Select **Create User**. Enter a name and email, and choose a role: `admin`, `clerk`, or `view only`.
+3. On that user, select **Create API Key** and copy it. Campfire shows it only once.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Campfire**.
+3. Paste the token into the **API token** field and select **Submit**.
+
+Concourse saves the key without testing it, so the connection shows as complete right away.
+
+## Check access
+
+Ask a question about your ledger, such as a recent account balance, and compare it with Campfire. If Concourse can't reach your data, create a new key and connect again.
+
+Concourse only uses Campfire tools that read data.
+
+Sources: [Campfire quickstart](https://docs.campfire.ai/quickstart) and [Getting started](https://docs.campfire.ai/getting-started).

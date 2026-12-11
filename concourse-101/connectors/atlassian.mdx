@@ -1,0 +1,40 @@
+---
+title: "Connect Atlassian"
+sidebarTitle: "Atlassian"
+description: "An Atlassian organization admin allows Concourse's domain, then each person signs in to Jira and Confluence."
+---
+
+Each person connects their own Atlassian account. Atlassian only lets AI tools from allowed domains connect, and Concourse isn't on Atlassian's built-in list. An organization admin must add it first.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| An Atlassian organization admin | Adds Concourse's domain in Atlassian Administration. |
+| Each person who connects | Signs in to Atlassian from Concourse. |
+| Concourse | Nothing. You don't create an app or an API token. |
+
+## Allow Concourse's domain
+
+1. Go to **Atlassian Administration** and select your organization.
+2. Select **Connectors**, then **Atlassian MCP server**.
+3. Select **Add domain** and enter `https://app.concourse.co/**`.
+
+If your organization uses IP allowlists, they still apply. Contact [support@concourse.co](mailto:support@concourse.co) for the addresses to allow.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Atlassian**.
+3. In the sign-in window, sign in to Atlassian and approve access to your sites.
+4. Check that Atlassian appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+## Check access
+
+Ask about a Jira issue or Confluence page you can open. Concourse acts with your Atlassian permissions and can make changes in Jira and Confluence when you ask it to.
+
+To remove access, an admin deletes the domain on the same **Atlassian MCP server** page.
+
+Sources: [Control Atlassian MCP server settings](https://support.atlassian.com/security-and-access-policies/docs/control-atlassian-mcp-server-settings/) and [Available Atlassian MCP server domains](https://support.atlassian.com/security-and-access-policies/docs/available-atlassian-mcp-server-domains/).

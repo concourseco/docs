@@ -1,0 +1,56 @@
+---
+title: "Connect Power BI"
+sidebarTitle: "Power BI"
+description: "Register a Microsoft Entra app, allow it in Fabric, and give it access to your Power BI workspace."
+---
+
+Concourse connects to Power BI as a Microsoft Entra service principal. Power BI is available on Concourse Enterprise plans.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Microsoft Entra admin (at least Cloud Application Administrator) | Registers the app and creates a client secret. |
+| A Fabric administrator | Allows service principals in the tenant settings. |
+| A Power BI workspace Admin | Gives the app access to the workspace. |
+| A Concourse member who can manage connectors | Enters the values in Concourse. |
+| Concourse | Nothing. |
+
+## Register the app
+
+1. In the **Microsoft Entra admin center**, open **Entra ID > App registrations > New registration** and register an app.
+2. On its overview page, copy the **Application (client) ID** and the **Directory (tenant) ID**.
+3. Open **Certificates & secrets > Client secrets > New client secret**. Copy the secret value; Microsoft shows it only once.
+
+## Allow it in Fabric and Power BI
+
+1. In the Fabric admin portal **Tenant settings**, turn on:
+   - **Service principals can call Fabric public APIs**
+   - **Semantic Model Execute Queries REST API**
+   - **Allow service principals to use Power BI APIs**
+2. In the Power BI workspace, open **Manage access** and add the app. Give it Read and Build permission on the semantic models Concourse should query.
+
+Service principals can't query semantic models that use row-level security or SSO.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Power BI**.
+3. Fill in the form:
+
+| Field | Value |
+| --- | --- |
+| **Tenant ID** | The Directory (tenant) ID |
+| **Client ID** | The Application (client) ID |
+| **Client Secret** | The secret value |
+| **Server** | Your warehouse SQL endpoint, such as `your-server.datawarehouse.fabric.microsoft.com` |
+| **Database** | Your database name |
+| **Analytics Endpoint** | Your workspace connection, such as `powerbi://api.powerbi.com/v1.0/myorg/YourWorkspace` |
+
+4. Select **Submit**.
+
+## Check access
+
+Concourse saves the values without testing them, so the connection shows as complete right away. Ask a question about a semantic model you know and compare the answer with Power BI. If it fails, check the workspace access and tenant settings above.
+
+Sources: [Register an app and service principal](https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal), [Developer tenant settings](https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-developer), and [Execute Queries](https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-queries).

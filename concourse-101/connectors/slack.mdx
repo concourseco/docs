@@ -1,0 +1,34 @@
+---
+title: "Connect Slack"
+sidebarTitle: "Slack"
+description: "Install the Concourse bot in Slack. Your workspace may require an admin to approve it."
+---
+
+Slack lets your team message Concourse. Concourse doesn't read Slack conversations as data.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Slack Workspace Owner or Admin | Approves Concourse, if your workspace requires app approval. |
+| A Concourse member who can manage external apps | Installs Concourse in Slack. |
+| Each Slack user | Uses the same email in Slack and Concourse, and has access to the Slack bot in Concourse. |
+| Concourse | Nothing. |
+
+## Before you connect
+
+If your workspace requires approved apps, ask a Workspace Owner or Admin to approve Concourse. The setting is under **Admin > Apps and workflows > App Management Settings > Require approved apps**. If it's off, any member can install apps.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. On the **Communication** tab, under **Add a communication app**, choose **Slack** and select **Connect**.
+3. Read the **Admin approval may be required** note, then select **Continue to Slack**.
+4. In Slack, choose your workspace and select **Allow**. If approval is required, Slack asks you to send a request to your admins.
+5. Check that Slack appears under **Connected** on the **Communication** tab.
+
+## Check access
+
+Mention the Concourse bot in a channel. Concourse matches people by the email on their Slack profile. Anyone whose Slack email doesn't match a Concourse user with access to the bot gets a "not authorized" reply.
+
+Sources: [Manage app approval](https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace) and [Add an app to your workspace](https://slack.com/help/articles/202035138-Add-an-app-to-your-workspace).

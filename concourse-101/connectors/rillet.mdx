@@ -1,0 +1,37 @@
+---
+title: "Connect Rillet"
+sidebarTitle: "Rillet"
+description: "Have Rillet turn on API access, create an API key, and paste it into Concourse."
+---
+
+Concourse connects to Rillet with your own API key. Only you can use the connection.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your Rillet team | Turns on API access for your organization. |
+| A Rillet user who can manage API keys | Creates the API key. |
+| The person who connects | Pastes the key into Concourse. |
+| Concourse | Nothing. |
+
+## Create an API key
+
+1. Ask your Rillet team to turn on API access for your organization.
+2. In Rillet, open **Organization Settings > API Access**.
+3. Create an API key. Tick **Read-only** if Concourse should only read data. A read-only key blocks Concourse's write tools.
+4. Copy the key. Rillet shows it only once.
+
+The key has the role of the person who creates it.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Rillet**.
+3. Paste the key into **API key** and confirm. Concourse checks the key before it saves it.
+
+## Check access
+
+Ask about a recent invoice or journal entry and compare it with Rillet. To revoke access, delete the key on the **API Access** page.
+
+Sources: [Rillet API getting started](https://docs.api.rillet.com/docs/getting-started) and [Rillet MCP](https://docs.api.rillet.com/docs/mcp).

@@ -1,0 +1,36 @@
+---
+title: "Connect Microsoft Teams"
+sidebarTitle: "Microsoft Teams"
+description: "A Microsoft admin consents to Concourse and makes the Teams app available to your users."
+---
+
+Teams lets your team message Concourse. Concourse doesn't read Teams conversations as data. Microsoft requires admin consent for one of the permissions Concourse uses, so an admin must take part.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Microsoft Entra admin (Cloud Application Administrator, Application Administrator, or Privileged Role Administrator) | Grants admin consent to Concourse. |
+| A Teams administrator | Uploads the Concourse app to your org's app catalog, or allows users to upload custom apps. |
+| A Concourse member who can manage external apps | Starts the connection in Concourse. |
+| Concourse | Nothing. |
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. On the **Communication** tab, under **Add a communication app**, choose **Microsoft Teams** and select **Connect**.
+3. Sign in to Microsoft. An admin can tick consent on behalf of the organization here. Otherwise an admin grants consent later in the **Microsoft Entra admin center** under **Entra ID > Enterprise apps > All applications > Concourse > Security > Permissions > Grant admin consent**.
+4. Check that Teams appears under **Connected** on the **Communication** tab.
+
+## Add the app to Teams
+
+In Concourse, open the **Setup guide** on the Microsoft Teams tile and select **Download** to get `concourse-teams-app.zip`. Then do one of these:
+
+- **Teams admin:** open the **Teams admin center**, go to **Teams apps > Manage apps**, and select **Upload new app**.
+- **Member:** in Teams, open **Apps > Manage your apps > Upload an app**. This only works if your admin allows custom app uploads under **Teams apps > Setup policies**.
+
+## Check access
+
+Send Concourse a message in Teams. Concourse matches people by their Microsoft email, so each person needs a Concourse account with the same email.
+
+Sources: [Grant tenant-wide admin consent](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent), [Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference), and [Custom app policies and settings](https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings).

@@ -1,0 +1,38 @@
+---
+title: "Connect QuickBooks"
+sidebarTitle: "QuickBooks"
+description: "Have a QuickBooks admin sign in and authorize Concourse for one QuickBooks company."
+---
+
+Only a QuickBooks admin can connect an app. The connection covers one QuickBooks company.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A QuickBooks Primary admin or Company admin | Signs in to QuickBooks from Concourse and authorizes the connection. |
+| A Concourse member who can manage connectors | Starts the connection in Concourse. This can be the same person. |
+| Concourse | Nothing. You don't create an app or share credentials. |
+
+## Before you connect
+
+Check your QuickBooks role under **Settings (gear) > Manage users**. If you aren't a Primary admin or Company admin, ask one to connect, or to give you that role.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **QuickBooks**.
+3. Concourse opens Intuit's sign-in page. Sign in, choose the QuickBooks company, and authorize the connection.
+4. Wait for "Finishing your QuickBooks connection", then check that QuickBooks appears under **Your connectors**.
+
+A connection belongs to the company you chose. To connect a different QuickBooks company, add another connection.
+
+## Check access
+
+Ask for last month's profit and loss, or a recent invoice, and compare it with QuickBooks.
+
+Concourse reads QuickBooks live. It can also create or update journal entries, bills, expenses, and deposits when you ask it to.
+
+If the admin who connected loses the admin role or leaves the company, the connection stops working. An admin must connect again.
+
+Sources: [Which users can connect apps](https://help.developer.intuit.com/s/article/Platform-Which-users-can-subscribe-to-QBO-apps) and [Connect an app to QuickBooks](https://quickbooks.intuit.com/learn-support/en-uk/help-article/mobile-apps/connect-app/L1L5cXGvI_GB_en_GB).

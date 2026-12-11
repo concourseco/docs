@@ -1,0 +1,37 @@
+---
+title: "Connect Sequence"
+sidebarTitle: "Sequence"
+description: "Create a Sequence API key and paste its client ID and secret into Concourse."
+---
+
+Concourse reads Sequence live with read-only access. It doesn't change your Sequence data.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Sequence user who can manage API keys | Creates the API key. |
+| A Concourse member who can manage connectors | Pastes the client ID and secret into Concourse. |
+| Concourse | Nothing. |
+
+## Create an API key
+
+1. In the Sequence dashboard, open **Settings > API Keys**.
+2. Select **+New key**.
+3. Copy the client ID and the client secret. Sequence shows the secret only once.
+
+Use a production key. Sandbox keys don't work with Concourse.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Sequence**.
+3. Paste the values into **Client ID** and **Client Secret**, then select **Connect**.
+
+Concourse checks the key. If it gets "This Sequence client does not have read access", check the key in Sequence.
+
+## Check access
+
+Ask about a recent invoice or a customer's billing schedule and compare it with Sequence.
+
+Source: [Sequence authentication](https://docs.sequencehq.com/reference/authentication).

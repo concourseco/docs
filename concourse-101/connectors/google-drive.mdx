@@ -1,0 +1,36 @@
+---
+title: "Connect Google Drive"
+sidebarTitle: "Google Drive"
+description: "Share folders with your Concourse Drive address. Your Workspace must allow sharing outside your organization."
+---
+
+Concourse gives your company its own Google Drive address. You share folders with it, and Concourse reads only what you share.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Google Workspace admin | Allows sharing outside your organization, if it's blocked. |
+| A Concourse member who can manage connectors | Creates the Drive address in Concourse. |
+| Folder owners | Share folders with the address. |
+| Concourse | Nothing. |
+
+## Before you connect
+
+The Concourse address is outside your Workspace domain. If your organization blocks external sharing, a Workspace admin with Drive and Docs privileges opens **Admin console > Apps > Google Workspace > Drive and Docs > Sharing settings > Sharing options** and allows sharing outside the organization. For shared drives, also allow people outside the organization to access files.
+
+A trusted-domains list can't include the Concourse address, because it ends in `gserviceaccount.com`.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Google Drive** and select **Connect**. If Concourse asks whose account to connect, choose your company's Google Drive, then **Set up**.
+3. Select **Get started**. Creating the address takes a minute or two.
+4. Copy the address under **Share folders with this address**.
+5. In Google Drive, share each folder with that address as **Viewer**.
+
+## Check access
+
+Shared folders and files appear under **Shared with Concourse** on the **Folders** tab. Select **Sync new files** to pick up changes. To remove access, stop sharing the folder in Google Drive.
+
+Sources: [Manage external sharing](https://knowledge.workspace.google.com/admin/drive/manage-external-sharing-for-your-organization) and [Allow sharing with trusted domains](https://knowledge.workspace.google.com/admin/domains/allow-external-sharing-with-only-trusted-domains).

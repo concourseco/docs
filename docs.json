@@ -61,7 +61,25 @@
           "concourse-101/connectors/carta",
           "concourse-101/connectors/stripe",
           "concourse-101/connectors/mixpanel",
-          "concourse-101/connectors/drivetrain"
+          "concourse-101/connectors/drivetrain",
+          "concourse-101/connectors/quickbooks",
+          "concourse-101/connectors/xero",
+          "concourse-101/connectors/pigment",
+          "concourse-101/connectors/campfire",
+          "concourse-101/connectors/sequence",
+          "concourse-101/connectors/rapid-global",
+          "concourse-101/connectors/rillet",
+          "concourse-101/connectors/power-bi",
+          "concourse-101/connectors/anthropic-admin",
+          "concourse-101/connectors/atlassian",
+          "concourse-101/connectors/hubspot",
+          "concourse-101/connectors/workiva",
+          "concourse-101/connectors/google-drive",
+          "concourse-101/connectors/sharepoint",
+          "concourse-101/connectors/slack",
+          "concourse-101/connectors/microsoft-teams",
+          "concourse-101/connectors/workflow-email",
+          "concourse-101/connectors/sign-in-admin-settings"
         ]
       },
       {

@@ -1,0 +1,41 @@
+---
+title: "Connect Anthropic Admin"
+sidebarTitle: "Anthropic Admin"
+description: "Create an Admin API key in the Claude Console and paste it into Concourse."
+---
+
+Concourse reads your Claude API usage, costs, and workspace members with an Anthropic Admin API key.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| An admin of your Claude Console organization | Creates the Admin API key. |
+| A Concourse member who can manage connectors | Pastes the key into Concourse. |
+| Concourse | Nothing. |
+
+Individual Console accounts and claude.ai Team plans can't create Admin keys.
+
+<Warning>
+An Admin key has no scopes. Anthropic lets it manage members, workspaces, and API keys as well as read usage. Store it only in the Concourse form.
+</Warning>
+
+## Create an Admin key
+
+1. In the Claude Console, open **Admin keys**.
+2. Select **Create admin key**, enter a name, choose an expiration, and select **Add**.
+3. Copy the key, which starts with `sk-ant-admin01-`. The Console shows it only once.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Anthropic Admin**.
+3. Paste the key into the API key field. If the form asks for an API version, enter `2023-06-01`.
+
+The connection is checked when you submit it.
+
+## Check access
+
+Ask for last month's Claude API cost and compare it with the Console. To revoke access, delete the key under **Admin keys**.
+
+Sources: [Admin API keys](https://platform.claude.com/docs/en/manage-claude/admin-api-keys) and [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api).

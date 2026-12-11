@@ -1,0 +1,35 @@
+---
+title: "Connect SharePoint"
+sidebarTitle: "SharePoint"
+description: "A Microsoft 365 Global Administrator approves Concourse and chooses which SharePoint sites it can use."
+---
+
+Concourse copies files from the SharePoint sites you choose and keeps them in sync. It can't see sites you don't choose.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Microsoft 365 Global Administrator who is a member of your company in Concourse | Signs in, approves access for your organization, and chooses sites. |
+| Concourse | Nothing. |
+
+A Privileged Role Administrator can approve access, and a SharePoint Administrator can choose sites. A Global Administrator can do both, which is why Concourse asks for one. One Microsoft tenant connects to one Concourse company.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **SharePoint** and select **Connect**. If Concourse asks whose account to connect, choose your company's SharePoint sites, then **Set up**.
+3. Follow the three steps on the **Sites** tab:
+   1. **Sign in with Microsoft**.
+   2. **Approve access** for your company, with **Continue with Microsoft**.
+   3. **Choose sites**.
+4. In **Choose SharePoint sites**, select the sites Concourse can use.
+5. Optionally choose an output folder where Concourse can save files. Then select **Sync new files**.
+
+## Check access
+
+Files from the chosen sites appear on the **Sites** tab after the sync. To review what Concourse can access, open **Enterprise apps > Concourse > Permissions** in the Microsoft Entra admin center.
+
+Concourse gets write access to each chosen site, so it can save to the output folder you pick.
+
+Source: [Grant tenant-wide admin consent](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent).

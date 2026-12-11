@@ -1,0 +1,41 @@
+---
+title: "Connect Pigment"
+sidebarTitle: "Pigment"
+description: "Create two Pigment API keys, one Export key and one Modeling Metadata key, and paste them into Concourse."
+---
+
+Concourse uses two Pigment API keys. One exports your data, and the other finds your applications, blocks, and views.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Pigment Workspace Admin | Creates the two API keys. |
+| A Concourse member who can manage connectors | Pastes the keys into Concourse and chooses which applications to use. |
+| Concourse | Gives you its IP addresses if your workspace uses an IP allow list. |
+
+Each key sees only what its creator can see in Pigment. Pigment recommends creating them as a service account with the access Concourse should have.
+
+## Create the API keys
+
+1. In Pigment, open **Settings > API Keys** under Workspace settings.
+2. Select **+ Create API key**. Enter a name and an expiration date, choose the **Export** type, and select **Generate**. Copy the key; Pigment shows it only once.
+3. Repeat with the **Modeling Metadata** type.
+
+If your workspace uses an **IP Allow list**, contact [support@concourse.co](mailto:support@concourse.co) for the addresses to allow.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Pigment**.
+3. Paste the keys into **Export key** and **Modeling Metadata key**, then select **Connect**.
+
+Concourse checks both keys. If one is wrong, the error names it. If the Modeling Metadata key can't see any applications, check its creator's access in Pigment.
+
+## Check access
+
+After you connect, the connector lists your Pigment applications. Concourse reads only the applications switched on there. Applications found by a later sync start switched off. Select **Sync applications** to refresh the list.
+
+Ask about a metric in one of the switched-on applications and compare the answer with Pigment.
+
+Sources: [Manage API keys](https://kb.pigment.com/docs/manage-api-keys) and [IP allow list for API keys](https://kb.pigment.com/docs/configure-ip-allow-list-api-keys).

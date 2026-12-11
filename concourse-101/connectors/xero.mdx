@@ -1,0 +1,37 @@
+---
+title: "Connect Xero"
+sidebarTitle: "Xero"
+description: "Sign in to Xero with a user who can connect apps and see reports, then choose one organisation."
+---
+
+The person who connects needs the right Xero role. Concourse connects one Xero organisation per connection.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Xero administrator | Gives the connecting user a role that can connect apps and see reports, if they don't have one. |
+| The person who connects | Signs in to Xero from Concourse and authorizes one organisation. |
+| Concourse | Nothing. You don't create an app or share credentials. |
+
+## Before you connect
+
+In Xero, open **Settings > Users** and check the connecting user:
+
+- Their role is Standard, Adviser, or Administrator, with the **Connected apps** permission.
+- They have **Reports** access, so Concourse can read reports and journals.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Xero**.
+3. Concourse opens Xero's sign-in page. Sign in and authorize **one** organisation. If you select several, Concourse keeps only one.
+4. Check that the organisation appears under **Your connectors**.
+
+Xero's consent screen lists write permissions. Concourse uses the connection to sync your data and doesn't change it.
+
+## Check access
+
+Ask about a recent invoice and compare it with Xero. To review or disconnect the app, open **organisation name > Settings > Connected apps** in Xero.
+
+Sources: [Xero developer FAQ](https://developer.xero.com/faq) and [Connected apps in Xero](https://central.xero.com/s/article/Xero-Connected-Apps).

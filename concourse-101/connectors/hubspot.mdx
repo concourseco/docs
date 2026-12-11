@@ -1,0 +1,39 @@
+---
+title: "Connect HubSpot"
+sidebarTitle: "HubSpot"
+description: "A HubSpot Super Admin approves Concourse, then each person signs in with their HubSpot account."
+---
+
+Each person connects their own HubSpot account. HubSpot only lets non-admin users install apps a Super Admin has approved.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A HubSpot Super Admin | Approves the Concourse app and chooses who can install it. |
+| Each person who connects | Signs in to HubSpot from Concourse. |
+| Concourse | Nothing. You don't create an app. |
+
+## Approve Concourse
+
+1. In HubSpot, click the **settings icon**.
+2. Open **Integrations > Connected Apps** and select the **Approved apps** tab.
+3. Select **Approve apps**, search for Concourse, and select **Approve**.
+4. Choose who can install it: admins, specific users or teams, or everyone. Review the data permissions and approve.
+
+A user who isn't approved sees "You're not authorized to install this app".
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **HubSpot**. If Concourse asks whose account to connect, choose **Your own account**.
+3. In the sign-in window, sign in to HubSpot and approve access.
+4. Check that HubSpot appears under **Your connectors**.
+
+## Check access
+
+Ask about a deal or contact you can see in HubSpot. Concourse sees what your HubSpot user sees. If your account restricts sensitive data, activity and conversation data aren't available. Some tools need a Marketing Hub or Sales Hub Professional or Enterprise plan.
+
+To remove access for everyone, a Super Admin revokes the approval. That uninstalls the app for all users.
+
+Sources: [Manage access to apps](https://knowledge.hubspot.com/integrations/manage-access-to-apps) and [HubSpot remote MCP server](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server).

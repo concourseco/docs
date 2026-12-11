@@ -1,0 +1,43 @@
+---
+title: "Connect Workiva"
+sidebarTitle: "Workiva"
+description: "Join Workiva's MCP preview, have a Security Admin turn on MCP, then sign in with your Workiva account."
+---
+
+Workiva MCP is off by default and is in a limited preview. Concourse reads Workiva; it doesn't change your data.
+
+<Note>
+Concourse connects to Workiva's US region. If your Workiva organization is in the EU, APAC, or Canada, contact [support@concourse.co](mailto:support@concourse.co) before you connect.
+</Note>
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your Workiva Customer Success Manager | Adds your organization to the MCP preview. |
+| A Workiva Organization Security Admin | Turns on MCP and chooses which users and workspaces it can reach. |
+| Each person who connects | Signs in to Workiva from Concourse. |
+| Concourse | Nothing. You don't create an app. |
+
+## Turn on Workiva MCP
+
+1. Ask your Workiva Customer Success Manager to add your organization to the MCP preview.
+2. A Security Admin opens **Admin console > Organizations**, selects your organization, then **Overview > Configuration > Model Context Protocol (MCP)**.
+3. Turn on **Enable MCP for this organization**.
+4. Set **User access** to **All users** or **Only users with the Workiva MCP User role**.
+5. Under **Workspace access**, check the workspaces MCP can reach.
+
+To give someone the role, open **Identity & access management > People**, select the person, then **Profile > Organization Roles > Workiva MCP User**.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Workiva**.
+3. In the sign-in window, sign in to Workiva and approve access.
+4. Check that Workiva appears under **Your connectors**.
+
+## Check access
+
+Ask about a document in a workspace MCP can reach. To remove access, turn off **Enable MCP for this organization**, or remove the person's role.
+
+Sources: [Workiva MCP server](https://developers.workiva.com/ai-features/mcp-server.html) and [Workiva MCP setup](https://support.workiva.com/hc/en-us/articles/51809460331540).
