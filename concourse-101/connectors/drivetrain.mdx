@@ -1,0 +1,58 @@
+---
+title: "Connect Drivetrain"
+sidebarTitle: "Drivetrain"
+description: "Turn on MCP for your Drivetrain roles, have Drivetrain register Concourse, then sign in with your Drivetrain account."
+---
+
+Drivetrain isn't in the Concourse catalog yet. You add it as a custom MCP server. Each person then signs in with their own Drivetrain account.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your Drivetrain account team | Confirms MCP is in your plan, and registers Concourse as an MCP client. |
+| A Drivetrain admin | Gives roles MCP access in **Settings > Roles**, and asks Drivetrain to register Concourse. |
+| Each person who connects | Adds the server in Concourse and signs in to Drivetrain. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Before you connect
+
+1. **Check your plan.** In Drivetrain, open **Settings > Roles** and select a role. If it has no **MCP** row, MCP isn't in your plan. Contact your Drivetrain account team.
+2. **Give roles MCP access.** For each role that should connect, set **MCP** to **All tools**, **Read tools**, or **Custom**, then save. New roles and the All Users role start at **No access**. Admins always have access.
+3. **Ask Drivetrain to register Concourse.** Drivetrain must register every MCP client other than ChatGPT and Claude, and refuses sign-in until it does. Send your Drivetrain account team:
+
+| Field | Value |
+| --- | --- |
+| Client name | `Concourse` |
+| Redirect URI | `https://app.concourse.co/oauth/connector` |
+
+## Find your server URL
+
+Your server URL is your Drivetrain address plus `/drive/api/v1/public/atlas/sse`. For example, if you sign in at `acme.drivetrain.ai`:
+
+```
+https://acme.drivetrain.ai/drive/api/v1/public/atlas/sse
+```
+
+EU accounts keep `.eu` in the address, such as `https://acme.eu.drivetrain.ai/drive/api/v1/public/atlas/sse`.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. At the end of **Discover all connectors**, choose **Add server** under **Custom MCP server**.
+3. Enter `Drivetrain` as the **Name** and your server URL as the **Server URL**.
+4. Under **Sign in with**, choose **Server sign-in**.
+5. In the sign-in window, sign in the way you sign in to Drivetrain. If your company uses SSO, you go to your company's sign-in page.
+6. Return to Concourse and check that Drivetrain appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again. If Drivetrain refuses sign-in, check with your account team that Concourse is registered.
+
+## Check access
+
+Ask about a board or metric you can open in Drivetrain. The answer should match Drivetrain.
+
+The MCP setting only controls which tools a person can call. What each tool returns still follows the rest of their role: boards, metrics, dimensions, scenarios, datasets, and Lists.
+
+To stop someone's access, set **MCP** to **No access** on every role they hold. The change applies on their next request.
+
+Sources: [Set up MCP access](https://integrations.drivetrain.ai/extending-drivetrain/using-the-drivetrain-mcp-server/set-up-mcp-access) and [Common MCP clients](https://integrations.drivetrain.ai/extending-drivetrain/using-the-drivetrain-mcp-server/connect-common-mcp-clients).
