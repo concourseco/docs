@@ -48,7 +48,6 @@
           "concourse-101/connectors/bill",
           "concourse-101/connectors/netsuite",
           "concourse-101/connectors/salesforce",
-          "concourse-101/connectors/rippling",
           "concourse-101/connectors/workday-adaptive-planning",
           "concourse-101/connectors/sap-s4hana",
           "concourse-101/connectors/oracle-fusion",
@@ -114,7 +113,8 @@
   "redirects": [
     { "source": "/concourse-101/getting-started/how-concourse-is-different-from-generic-chatbots", "destination": "/concourse-101/core-concepts/threads" },
     { "source": "/concourse-101/product-overview/how-concourse-is-different-from-traditional-bi", "destination": "/concourse-101/getting-started/product-overview" },
-    { "source": "/concourse-101/integrations", "destination": "/concourse-101/core-concepts/integrations" }
+    { "source": "/concourse-101/integrations", "destination": "/concourse-101/core-concepts/integrations" },
+    { "source": "/concourse-101/connectors/rippling", "destination": "/concourse-101/connectors/overview" }
   ],
   "contextual": { "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"] },
   "footer": {
