@@ -1,0 +1,40 @@
+---
+title: "Connect Help Scout"
+sidebarTitle: "Help Scout"
+description: "Check your Help Scout plan and API access, then sign in with your Help Scout account."
+---
+
+Each person connects their own Help Scout account. Concourse sees only what that user can see in Help Scout. New connections are read-only: Concourse can find and summarize information, but can't reply, add notes, change tags, or edit Docs articles.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your Help Scout Account Owner or Administrator | Confirms your plan includes API access, and gives users the permissions below if they're missing. |
+| Each person who connects | Signs in to Help Scout from Concourse, and optionally pastes their Docs API key. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Before you connect
+
+- **Plan:** Help Scout's API access is included on the Standard, Plus, and Pro plans. Report tools need Plus or Pro.
+- **User type:** Light Users can't connect, because they don't have API access. Change them to a User first.
+- **Custom Permissions:** if your account uses them, turn on **Access API** for each person under **Settings > Users > [user] > Permissions**. Without it, sign-in fails with "Could not identify Help Scout user."
+- **Knowledge base (optional):** to let Concourse search your Docs, each person needs a Docs API key. Find it under **Your Profile > Security and Access**. If it isn't there, ask an Account Owner or Administrator for the **Docs: Create new, edit settings & Collections** permission.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Help Scout**.
+3. In the sign-in window, sign in to Help Scout with your own credentials.
+4. To search your knowledge base, paste your Docs API key into **Help Scout Docs API Key (optional)**.
+5. Approve access, then check that Help Scout appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again. If you skipped the Docs API key, remove the connection and connect again to add it. Other tools work without it.
+
+## Check access
+
+Ask Concourse to list open conversations in one of your inboxes, and compare the answer with Help Scout.
+
+Help Scout has no account-wide switch for MCP. To stop someone connecting, turn off their **Access API** permission or make them a Light User; this blocks all API use for that person. To cut off access immediately, deactivate the Help Scout user. A Docs API key keeps working until you revoke it in Help Scout.
+
+Official setup guide: [Connect your AI Agent to Help Scout via MCP](https://docs.helpscout.com/article/1779-help-scout-mcp).
