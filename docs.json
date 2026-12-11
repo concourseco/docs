@@ -103,9 +103,7 @@
       {
         "group": "Legacy",
         "pages": [
-          "concourse-101/core-concepts/workbooks",
-          "concourse-101/core-concepts/report",
-          "concourse-101/core-concepts/prompt-library"
+          "concourse-101/core-concepts/workbooks"
         ]
       }
     ]
@@ -114,7 +112,9 @@
     { "source": "/concourse-101/getting-started/how-concourse-is-different-from-generic-chatbots", "destination": "/concourse-101/core-concepts/threads" },
     { "source": "/concourse-101/product-overview/how-concourse-is-different-from-traditional-bi", "destination": "/concourse-101/getting-started/product-overview" },
     { "source": "/concourse-101/integrations", "destination": "/concourse-101/core-concepts/integrations" },
-    { "source": "/concourse-101/connectors/rippling", "destination": "/concourse-101/connectors/overview" }
+    { "source": "/concourse-101/connectors/rippling", "destination": "/concourse-101/connectors/overview" },
+    { "source": "/concourse-101/core-concepts/report", "destination": "/concourse-101/core-concepts/workflows" },
+    { "source": "/concourse-101/core-concepts/prompt-library", "destination": "/concourse-101/core-concepts/memories" }
   ],
   "contextual": { "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"] },
   "footer": {
