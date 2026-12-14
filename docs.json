@@ -75,6 +75,7 @@
           "concourse-101/connectors/workiva",
           "concourse-101/connectors/help-scout",
           "concourse-101/connectors/ashby",
+          "concourse-101/connectors/gocardless",
           "concourse-101/connectors/google-drive",
           "concourse-101/connectors/sharepoint",
           "concourse-101/connectors/slack",

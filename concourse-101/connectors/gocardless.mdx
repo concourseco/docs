@@ -1,0 +1,49 @@
+---
+title: "Connect GoCardless"
+sidebarTitle: "GoCardless"
+description: "Choose Sandbox or Live and what Concourse may do, then sign in with your own GoCardless account."
+---
+
+Each person connects their own GoCardless account. During sign-in you choose the environment, Sandbox or Live, and what Concourse may do. Concourse can only do what your GoCardless dashboard role allows.
+
+<Warning>
+GoCardless lets connected tools create and retry payments, create subscriptions and payment links, issue refunds, and cancel mandates. These actions move real money in Live. Connect to Sandbox first, and choose read-only access in Live unless you need Concourse to act.
+</Warning>
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your GoCardless Admin | Gives each person a dashboard role that covers what they need. A user with read-only permissions can't take write actions through Concourse. |
+| Each person who connects | Signs in, chooses Sandbox or Live, and chooses the permissions to grant. |
+| Concourse | Nothing. You don't create an app, share a client ID, or paste an API token. |
+
+## Before you connect
+
+- **Cost:** GoCardless provides the MCP free of charge under its current terms.
+- **Sandbox (recommended first):** if you don't have one, create a free [GoCardless Sandbox account](https://manage-sandbox.gocardless.com/sign-up).
+- **Permissions:** decide whether to grant read-only access, full access, or specific actions only, such as refunds. To change this later, you disconnect and connect again.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **GoCardless**.
+3. In the sign-in window, choose **Sandbox** or **Live**, then sign in to GoCardless.
+4. Choose the permissions to grant, then approve.
+5. Check that GoCardless appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+By default, Concourse asks you before it runs a GoCardless tool that changes data. GoCardless also shows a preview of money-moving actions, such as creating a payment, and waits for your confirmation. Read the amount and the IDs before you approve.
+
+## Check access
+
+Ask Concourse to list your payouts from last month, and compare the answer with the GoCardless dashboard. Ask it which environment it's connected to if you aren't sure.
+
+Every action taken through the MCP shows in the dashboard under **Developers > Events**, with the source **App (GoCardless MCP)**.
+
+- **Switch between Sandbox and Live:** disconnect GoCardless in Concourse, then connect again and choose the other environment.
+- **Disconnected without warning:** GoCardless makes you sign in again periodically. Connect again.
+- **An action is refused:** you didn't grant that permission, or your dashboard role doesn't allow it. Ask an Admin to update your role if needed, then connect again with the right permissions.
+
+Official setup guides: [GoCardless MCP](https://docs.gocardless.com/docs/developer-resources/mcp) and [Use AI to manage your account](https://support.gocardless.com/hc/en-us/articles/26830050176028-Use-AI-to-manage-your-account).
