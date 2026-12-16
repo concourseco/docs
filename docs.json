@@ -51,6 +51,7 @@
           "concourse-101/connectors/atlassian",
           "concourse-101/connectors/bigquery",
           "concourse-101/connectors/bill",
+          "concourse-101/connectors/brevo",
           "concourse-101/connectors/campfire",
           "concourse-101/connectors/databricks",
           "concourse-101/connectors/drivetrain",

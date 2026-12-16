@@ -1,0 +1,41 @@
+---
+title: "Connect Brevo"
+sidebarTitle: "Brevo"
+description: "Create a Brevo MCP server API key, then paste it into Concourse."
+---
+
+Each person connects Brevo with an MCP server API key from their own Brevo account. The connection starts private to you.
+
+<Warning>
+A Brevo MCP server API key gives full read and write access to your Brevo account. Use your own key, paste it only into the Concourse connection form, and never share it in a chat or email. Concourse asks before it runs a tool that changes data.
+</Warning>
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Each person who connects | Creates an MCP server API key in Brevo and pastes it into Concourse. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Create an MCP server API key
+
+1. In Brevo, open **Account > SMTP & API > API Keys**.
+2. Click **Generate a new API key** and turn on **Create MCP server API key**.
+3. Copy the key right away and store it somewhere secure.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Brevo**.
+3. Paste your MCP server API key and submit the form.
+4. Check that Brevo appears under **Your connectors**.
+
+Concourse checks the key when you connect. If it's refused, check that you copied the whole key with no extra spaces, and that the key is still active in Brevo under **SMTP & API**.
+
+## Check access
+
+Ask Concourse about a contact list or recent campaign you can see in Brevo, and compare the answer with Brevo.
+
+To revoke access, delete the key in Brevo under **SMTP & API > API Keys**.
+
+Official setup guide: [Connect your AI client to Brevo MCP](https://developers.brevo.com/docs/integration-guide).
