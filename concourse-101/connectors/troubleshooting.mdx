@@ -209,6 +209,22 @@ Official setup guide: [Navan MCP](https://developer.navan.com/mcp).
 
 Official setup guide: [Notion MCP](https://www.notion.com/help/notion-mcp).
 
+## Orb
+
+**"Ask an admin or editor to connect."** Only Orb organization admins and editors can connect, because a connection creates an API key on their behalf. Viewers can't connect.
+
+**You see the wrong data.** The consent screen applies to the Orb organization you're logged in to. If you belong to several, switch to the right one in Orb before you connect. On the consent screen, also choose **Live mode** or **Test mode**. During a trial, only test mode is available, and connections made during a trial expire when it ends.
+
+**A tool fails with a permissions error.** You chose **Read-only** (the default), **Full access**, or **Custom permissions** at consent. To change them, disconnect and connect again. Connecting again replaces your previous connection and its permissions.
+
+<Warning>
+With write access, Orb's tools can create and change customers, subscriptions, plans, prices, invoices, credit notes, and credits, and can issue, void, or mark invoices as paid. They can't ingest, amend, or deprecate events. Concourse asks before it runs a tool that changes data. Try Test mode first.
+</Warning>
+
+To disconnect, delete the app's key under **Settings > API keys** in Orb.
+
+Official setup guide: [Orb MCP server](https://docs.withorb.com/api-reference/mcp-server).
+
 ## Pleo
 
 **Sign-in fails.** MCP is off by default and must be in your plan. A Pleo admin turns it on for each entity under **Settings > General > Pleo AI**, with **Pleo MCP access**, and can switch **AI access** on or off for each person.
