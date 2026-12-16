@@ -144,6 +144,20 @@ To remove access for everyone, a Super Admin revokes the approval, which uninsta
 
 Official setup guides: [Manage access to apps](https://knowledge.hubspot.com/integrations/manage-access-to-apps) and [HubSpot remote MCP server](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server).
 
+## Intercom
+
+**Concourse supports US-hosted workspaces only.** If your Intercom URL starts with `app.intercom.com`, your workspace is US hosted. EU-hosted (`app.eu.intercom.com`) and AU-hosted workspaces can't connect; contact [support@concourse.co](mailto:support@concourse.co).
+
+**"Authorization could not be completed" after you click Allow.** The consent page expires after 15 minutes, and only one connection can be in progress per browser. Start again from Concourse and finish before you start another.
+
+**"Invalid redirect URI" before the consent page.** Your browser's saved Intercom sign-in is out of date. Clear it, then connect again.
+
+**Check the consent page before you click Allow.** Intercom doesn't verify the app name it shows. Make sure the **Redirects to** address belongs to Concourse. If you didn't start the connection or don't recognize the address, click **Cancel**.
+
+**What Concourse can do.** It works within your Intercom permissions. It can search and read conversations, contacts, companies, and Help Center articles, add internal notes to conversations, and create and update Help Center articles. Internal notes aren't sent to customers. Concourse asks before it runs a tool that changes data. Concourse doesn't connect to Intercom's Operator tools, such as channel setup.
+
+Official setup guide: [How to set up channels with the Intercom MCP server](https://www.intercom.com/help/en/articles/18600127-how-to-set-up-channels-with-the-intercom-mcp-server).
+
 ## Klaviyo
 
 **Sign-in fails.** Only users with the **Owner**, **Admin**, or **Manager** role can connect.
