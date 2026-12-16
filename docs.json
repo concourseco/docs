@@ -121,6 +121,7 @@
     { "source": "/concourse-101/connectors/quickbooks", "destination": "/concourse-101/connectors/troubleshooting#quickbooks" },
     { "source": "/concourse-101/connectors/stripe", "destination": "/concourse-101/connectors/troubleshooting#stripe" },
     { "source": "/concourse-101/connectors/xero", "destination": "/concourse-101/connectors/troubleshooting#xero" },
+    { "source": "/concourse-101/connectors/navan", "destination": "/concourse-101/connectors/troubleshooting#navan" },
     { "source": "/ai-tools/claude-code", "destination": "/concourse-101/getting-started/product-overview" },
     { "source": "/ai-tools/cursor", "destination": "/concourse-101/getting-started/product-overview" },
     { "source": "/ai-tools/windsurf", "destination": "/concourse-101/getting-started/product-overview" },

@@ -184,6 +184,25 @@ Official setup guide: [Mixpanel MCP Server](https://docs.mixpanel.com/docs/mcp).
 
 Official setup guide: [monday.com MCP](https://support.monday.com/hc/en-us/articles/35696101067154).
 
+## Navan
+
+**SSO users can't connect.** If your company signs in to Navan with SSO, an admin turns on MCP under [Admin > Company > Integrations](https://app.navan.com/app/admin2/company/integrations). Companies that use a username and password connect directly. Turning on MCP doesn't change what anyone can see or do.
+
+**Results are empty or an action is refused.** Your Navan role, business entity, and region decide access:
+
+| Role | Can read | Can change |
+| --- | --- | --- |
+| Employee | Their own transactions, receipts, and policies | Their own draft expenses and receipts |
+| Manager | Direct reports' transactions and reports | Approve or reject reports they own |
+| Approver | Transactions assigned to them for review | Approve, reject, or request edits |
+| Finance Admin | All transactions in their entity | GL codes, custom-field values, and ERP sync |
+
+Navan's approval workflows, policy rules, and duplicate detection still apply. Concourse asks before it runs a tool that changes data.
+
+**Asked to sign in again.** Navan ends a connection after 100 days without use, or 365 days after you signed in. Connect again.
+
+Official setup guide: [Navan MCP](https://developer.navan.com/mcp).
+
 ## Notion
 
 **Sign-in is refused on Enterprise.** Your workspace allows approved clients only. A workspace owner approves Concourse under **Settings > Notion MCP > Manage workspace clients > Add approved MCP client**.
