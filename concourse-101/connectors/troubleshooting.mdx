@@ -1,12 +1,24 @@
 ---
 title: "Connector troubleshooting"
 sidebarTitle: "Troubleshooting"
-description: "Fix sign-in failures and missing data for connectors you sign in to with your own account."
+description: "Fix sign-in failures and missing data for connectors you sign in to with your own account, including plan and admin requirements."
 ---
 
-Most connectors need only a sign-in: open **Connectors > See all or add more**, choose the connector, and sign in with your own account. If sign-in fails or data is missing, find the connector below. The fix is usually a role, a permission, or an admin setting in the vendor's system.
+Most connectors need only a sign-in: open **Connectors > See all or add more**, choose the connector, and sign in with your own account. If sign-in fails or data is missing, find the connector below. The fix is usually a plan, a role, a permission, or an admin setting in the vendor's system.
 
 Concourse sees only what your account can see in the vendor's system.
+
+## Abacum
+
+**You can't connect.** MCP is a paid Abacum feature. Your Abacum customer success manager turns it on for your organization, then a Super Admin turns on the server under **Settings > Connections & API**. Admins, Super Admins, and Members can then connect.
+
+**Data is missing.** Members see only the Space tables and input tables in their Spaces. Admins and Super Admins also see models, variables, scenarios, and datasets. A connection covers one Abacum organization; connect again after you switch.
+
+**Concourse can't change data.** Approve changes as well as reading during sign-in. A read-only connection can't edit.
+
+**Every connection stopped.** A Super Admin turned the server off. Each person connects again after it's back on.
+
+Official setup guide: [Connect AI to Abacum](https://developer.abacum.ai/guides/connect-ai-to-abacum).
 
 ## Airwallex
 
@@ -24,6 +36,26 @@ Official setup guide: [Airwallex AgentOS](https://www.airwallex.com/docs/develop
 
 Official setup guide: [Amplitude MCP](https://amplitude.com/docs/amplitude-ai/amplitude-mcp).
 
+## Ashby
+
+**You can't connect.** An Organization Admin turns on **MCP Server** under **Admin > Organization Setup > Opt-In Features**. Only users with **Elevated Access** can connect. The MCP server is on the Foundations, Legacy Plus, Plus, and Enterprise plans, not Analytics-only organizations. It's in beta, so its tools may change.
+
+<Warning>
+Ashby's tools can create candidates, add notes, and move applications between stages. Moving an application to **Archived** cancels upcoming interviews by default, closes unscheduled interview requests, and runs the stage's automatic activities, such as an archive email. Concourse asks before it runs a tool that changes data, so review each one before you approve.
+</Warning>
+
+Official setup guide: [Ashby MCP Server (Beta)](https://docs.ashbyhq.com/ashby-mcp-server-beta).
+
+## Brex
+
+**You can't connect.** A Brex account admin or card admin does two one-time steps: accept the Developer API agreement under **Settings > Developer**, then turn on **Brex in AI assistants** under **Settings > Beta features** or **Settings > Early access**, whichever your dashboard shows.
+
+**Company-wide spend is missing.** Some questions need an account admin or card admin role. Some tools need Brex products such as Bill Pay or Brex Travel. Brex never returns full card numbers, CVVs, or expiration dates.
+
+To revoke access, open **Settings > Personal settings > Connected integrations** in Brex.
+
+Official setup guides: [Brex MCP](https://developer.brex.com/docs/mcp) and [Using Brex in AI apps](https://www.brex.com/support/using-brex-in-ai-apps).
+
 ## Calendly
 
 **Any plan can connect.** You don't need a paid plan or an admin to sign in.
@@ -35,6 +67,12 @@ Official setup guide: [Amplitude MCP](https://amplitude.com/docs/amplitude-ai/am
 **Concourse asks before changing your calendar.** Calendly's tools can book meetings, cancel events, create and edit event types, and invite users to your organization. By default, Concourse asks before it runs a tool that changes data.
 
 Official setup guides: [Calendly MCP server](https://developer.calendly.com/docs/mcp/calendly-mcp-server) and [supported tools](https://developer.calendly.com/docs/mcp/supported-tools).
+
+## Carta
+
+**Sign-in works but data is missing.** Cap table data needs a company admin or investor role. Fund administration needs a fund admin user, and Carta CRM also needs CRM access. Employees and portfolio holders without investor access aren't supported. For fund data, your Carta admin must also turn on data sharing for your firm.
+
+Official setup guide: [Setting up Carta Plugins](https://docs.carta.com/api-platform/docs/claude-plugins-setup).
 
 ## Deel
 
@@ -51,6 +89,18 @@ This is Fathom HQ, the financial reporting product.
 **Data from another organisation is missing.** Each connection covers one Fathom organisation. Connect each one separately.
 
 Official setup guide: [Connect to Fathom's MCP server with OAuth](https://support.fathomhq.com/en/articles/18554804-use-oauth-to-connect-to-fathom-s-mcp-server).
+
+## Financial Cents
+
+**The connection fails right after you approve it.** Financial Cents includes MCP on the **Scale** plan, and MCP must be enabled for your firm. Ask Financial Cents support to check your firm.
+
+**You see the wrong firm's data.** Each connection is tied to the one firm you chose at sign-in, even if you switch firms in Financial Cents. Revoke the connection under **Settings > API Settings > Tokens > FC MCP**, then connect again and choose the right firm. If you left the firm, connect again with a firm you still belong to.
+
+<Warning>
+Financial Cents can create and update clients, projects, tasks, and time entries, send and charge invoices, send proposals, apply credit memos, and send client chat messages. It can't delete anything. Concourse asks before it runs a tool that changes data, so check the client, amount, and recipients before you approve.
+</Warning>
+
+Official setup guides: [Financial Cents MCP guide](https://app.financial-cents.com/mcp-guide) and [Connect your AI assistant to Financial Cents](https://help.financial-cents.com/en/articles/17713340-connect-your-ai-assistant-to-financial-cents).
 
 ## Finta
 
@@ -73,6 +123,26 @@ Official setup guide: [Granola MCP](https://docs.granola.ai/help-center/sharing/
 **Sign-in fails.** Only a Gusto **primary admin** or **global (full) admin** can connect.
 
 Official setup guide: [Gusto MCP](https://gusto.com/product/integrations/gusto_mcp).
+
+## Help Scout
+
+**Sign-in fails with "Could not identify Help Scout user."** API access needs the Standard, Plus, or Pro plan. Light Users can't connect; change them to a User. If your account uses Custom Permissions, turn on **Access API** under **Settings > Users > [user] > Permissions**.
+
+**Reports or Docs are missing.** Report tools need Plus or Pro. To search your Docs, paste your Docs API key from **Your Profile > Security and Access** while connecting. If you skipped it, remove the connection and connect again.
+
+New connections are read-only: Concourse can't reply, add notes, change tags, or edit Docs articles. To stop someone connecting, turn off their **Access API** permission or deactivate the user.
+
+Official setup guide: [Connect your AI Agent to Help Scout via MCP](https://docs.helpscout.com/article/1779-help-scout-mcp).
+
+## HubSpot
+
+**"You're not authorized to install this app."** A Super Admin must approve Concourse first. Under the **settings icon > Integrations > Connected Apps > Approved apps**, select **Approve apps**, search for Concourse, approve it, and choose who can install it.
+
+**Activity or conversation data is missing.** Your account restricts sensitive data, or your user can't see it. Some tools need a Marketing Hub or Sales Hub Professional or Enterprise plan.
+
+To remove access for everyone, a Super Admin revokes the approval, which uninstalls the app for all users.
+
+Official setup guides: [Manage access to apps](https://knowledge.hubspot.com/integrations/manage-access-to-apps) and [HubSpot remote MCP server](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server).
 
 ## Klaviyo
 
@@ -97,6 +167,16 @@ Official setup guide: [Third-party application approvals](https://linear.app/doc
 To revoke access, open **Settings > Agent Controls**, select the connection, then **Disconnect**.
 
 Official setup guide: [Connecting Mercury MCP](https://docs.mercury.com/docs/connecting-mercury-mcp).
+
+## Mixpanel
+
+**"MCP access is not enabled for this project."** An organization admin turns on MCP under **Settings > Org > AI Settings** (some accounts show **Settings > Org > Overview**). It's on by default for free and Growth accounts created after August 1, 2026, and the change can take up to 15 minutes.
+
+**Sign-in fails.** Your account needs access to at least one project. Concourse connects to Mixpanel's US data center; if your organization is hosted in the EU or India, contact [support@concourse.co](mailto:support@concourse.co).
+
+Concourse can change Mixpanel content, such as dashboards, with your permissions. Mixpanel logs each change under your account.
+
+Official setup guide: [Mixpanel MCP Server](https://docs.mixpanel.com/docs/mcp).
 
 ## monday.com
 
@@ -132,6 +212,16 @@ Official setup guide: [Productive MCP server](https://help.productive.io/en/arti
 
 Official setup guide: [Set up Puzzle MCP](https://help.puzzle.io/en/articles/15331316-how-to-setup-your-puzzle-mcp).
 
+## QuickBooks
+
+**You can't connect.** Only a QuickBooks Primary admin or Company admin can connect an app. Check your role under **Settings (gear) > Manage users**. Each connection covers one QuickBooks company; add another connection for another company.
+
+**The connection stopped working.** The admin who connected lost the admin role or left. An admin connects again.
+
+Concourse can create or update journal entries, bills, expenses, and deposits when you ask it to.
+
+Official setup guides: [Which users can connect apps](https://help.developer.intuit.com/s/article/Platform-Which-users-can-subscribe-to-QBO-apps) and [Connect an app to QuickBooks](https://quickbooks.intuit.com/learn-support/en-uk/help-article/mobile-apps/connect-app/L1L5cXGvI_GB_en_GB).
+
 ## Ramp
 
 **You can't connect, or you only see your own data.** Custom roles can't connect unless an admin adds **Manage connections to Ramp via MCP, CLI and other AI connectors** to the role under **Settings > Roles and permissions**. Accounting and Employee roles see only their own data.
@@ -139,6 +229,16 @@ Official setup guide: [Set up Puzzle MCP](https://help.puzzle.io/en/articles/153
 **The connection stopped working.** Ramp connections expire after 30 days. Connect again. To revoke one, open **Settings > Developer > Connected AI tools**.
 
 Official setup guide: [Managing connected AI tools](https://support.ramp.com/managing-connected-ai-tools).
+
+## Stripe
+
+**You can't connect.** A Stripe administrator turns on MCP access for live mode, sandboxes, or both under [MCP and CLI access](https://dashboard.stripe.com/settings/mcp-and-cli-access). If your company manages your network, IT may also need to allow `mcp.stripe.com`.
+
+**The connection stopped after two weeks.** Stripe ends each sign-in 14 days after you authorize it. Connect again.
+
+Stripe may ask you to approve some actions in the Dashboard, separately from Concourse. To revoke access, open your [Stripe user settings](https://dashboard.stripe.com/settings/user) and revoke the session under **OAuth sessions**.
+
+Official setup guide: [Stripe MCP](https://docs.stripe.com/mcp).
 
 ## Tableau
 
@@ -155,3 +255,11 @@ Official setup guide: [Hosted Tableau MCP](https://tableau.github.io/tableau-mcp
 **Sign-in fails.** MCP is included on paid plans, but an account administrator must turn it on under **Settings > AI**.
 
 Official setup guide: [Teamwork.com MCP](https://www.teamwork.com/ai/mcp).
+
+## Xero
+
+**You can't connect or reports are missing.** The connecting user needs a Standard, Adviser, or Administrator role with the **Connected apps** permission, plus **Reports** access. Check under **Settings > Users**.
+
+**Only one organisation connected.** Each connection covers one organisation. Connect again for another. Xero's consent screen lists write permissions, but Concourse only syncs your data. To disconnect, open **organisation name > Settings > Connected apps**.
+
+Official setup guides: [Xero developer FAQ](https://developer.xero.com/faq) and [Connected apps in Xero](https://central.xero.com/s/article/Xero-Connected-Apps).
