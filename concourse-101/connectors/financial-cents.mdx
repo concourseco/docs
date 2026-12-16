@@ -1,0 +1,46 @@
+---
+title: "Connect Financial Cents"
+sidebarTitle: "Financial Cents"
+description: "Check that your firm is on the Scale plan with MCP enabled, then sign in with your own Financial Cents account."
+---
+
+Each person connects their own Financial Cents account. Concourse sees only what that user can see in Financial Cents, in the one firm they choose during sign-in.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your firm's Financial Cents admin | Confirms the firm is on the Scale plan and that MCP is enabled for the firm. |
+| Each person who connects | Signs in, chooses the firm, and selects **Authorize**. |
+| Concourse | Nothing. You don't create an app, share a client ID or secret, or paste an API key. |
+
+## Before you connect
+
+- **Plan:** Financial Cents includes MCP on the **Scale** plan.
+- **Firm setting:** MCP must be enabled for your firm. If the connection fails right after you approve it, MCP is usually not enabled. Ask Financial Cents support to check your firm.
+- **Permissions:** Concourse can do only what your Financial Cents user can do.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Data sources > Discover all connectors**, choose **Financial Cents**.
+3. In the sign-in window, sign in to Financial Cents.
+4. If you belong to more than one firm, choose the firm for this connection. The connection stays tied to that firm, even if you switch firms in Financial Cents later.
+5. Review the requested access and select **Authorize**.
+6. Check that Financial Cents appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+<Warning>
+Financial Cents can create and update clients, projects, tasks, and time entries. It can also send and charge invoices, send proposals, apply credit memos, and send client chat messages. It can't delete anything. By default, Concourse asks you before it runs a tool that changes data. Check the client, amount, and recipients before you approve.
+</Warning>
+
+## Check access
+
+Ask Concourse which Financial Cents firm and user you're connected as, and how many open projects are assigned to you. Compare the answer with Financial Cents.
+
+- **Wrong firm:** revoke the connection, then connect again and choose the right firm.
+- **Stopped working after leaving a firm:** connect again and choose a firm you still belong to.
+- **Revoke access:** in Financial Cents, go to **Settings > API Settings > Tokens > FC MCP** and revoke the connection.
+
+Official setup guides: [Financial Cents MCP guide](https://app.financial-cents.com/mcp-guide) and [Connect your AI assistant to Financial Cents](https://help.financial-cents.com/en/articles/17713340-connect-your-ai-assistant-to-financial-cents).
