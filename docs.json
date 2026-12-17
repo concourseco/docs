@@ -53,6 +53,7 @@
           "concourse-101/connectors/bill",
           "concourse-101/connectors/brevo",
           "concourse-101/connectors/campfire",
+          "concourse-101/connectors/chargebee",
           "concourse-101/connectors/databricks",
           "concourse-101/connectors/drivetrain",
           "concourse-101/connectors/gocardless",

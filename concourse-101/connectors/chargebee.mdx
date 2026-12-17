@@ -1,0 +1,62 @@
+---
+title: "Connect Chargebee"
+sidebarTitle: "Chargebee"
+description: "Turn on MCP Access for Chargebee's Data Lookup server, create a dedicated API key, then add it in Concourse as a custom MCP server."
+---
+
+Chargebee isn't in the Concourse catalog. You add its **Data Lookup MCP Server** as a custom MCP server with an API key. That server only reads data: customers, subscriptions, invoices, quotes, credit notes, payments, and similar records.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Chargebee user who can open **Settings > Configure Chargebee > Agentic AI** | Turns on MCP Access, chooses the toolsets, and creates the API key. |
+| The person who connects | Adds the server in Concourse with the server URL and API key. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Turn on the Data Lookup server
+
+1. In Chargebee, open **Settings > Configure Chargebee > Agentic AI > MCP Servers**.
+2. Select **Chargebee Data Lookup MCP Server**.
+3. On the **Access & Authentication** tab, turn on **MCP Access**.
+
+## Copy your server URL
+
+Copy the URL under **MCP Server URL** exactly as Chargebee shows it. It includes your site's subdomain and data center:
+
+| Data center | Server URL |
+| --- | --- |
+| US | `https://YOUR-SUBDOMAIN.mcp.chargebee.com/data_lookup_agent` |
+| EU | `https://YOUR-SUBDOMAIN.mcp.eu.chargebee.com/data_lookup_agent` |
+| AU | `https://YOUR-SUBDOMAIN.mcp.au.chargebee.com/data_lookup_agent` |
+
+A URL for the wrong data center fails to connect.
+
+## Limit the toolsets
+
+On the **Toolsets** tab, turn off every toolset Concourse doesn't need, such as Payment Source Lookup or Export Data. An API key can use every tool that's turned on, whatever the Chargebee role of the person who uses it.
+
+## Create a dedicated API key
+
+1. On the **Access & Authentication** tab, choose **API Key** and create a key just for Concourse. Each server allows up to 5 keys.
+2. Copy the key and store it securely.
+
+<Warning>
+Anyone with this key can read everything the enabled toolsets cover. Paste it only into the Concourse connection form, never into a chat or email. Rotate it regularly, and delete it in Chargebee to revoke access.
+</Warning>
+
+Use an API key even though Chargebee also offers OAuth. Chargebee's OAuth needs a client ID it issues, and it doesn't work on sites with Multi-Business Entity turned on.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. At the end of **Discover all connectors**, choose **Add server** under **Custom MCP server**.
+3. Enter `Chargebee` as the **Name** and your server URL as the **Server URL**.
+4. Under **Sign in with**, choose **API key** and paste the key.
+5. Select **Connect**, then check that Chargebee appears under **Your connectors**.
+
+## Check access
+
+Ask Concourse for a recent invoice by its number, and compare the amount and status with Chargebee. If a question returns nothing, check that its toolset is turned on, such as **Invoice Lookup** for invoices.
+
+Official setup guides: [Chargebee Data Lookup MCP Server](https://www.chargebee.com/docs/billing/2.0/ai-in-chargebee/data-lookup-agent) and [Chargebee MCP Servers](https://www.chargebee.com/docs/billing/2.0/ai-in-chargebee/chargebee-mcp).
