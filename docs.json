@@ -58,6 +58,7 @@
           "concourse-101/connectors/drivetrain",
           "concourse-101/connectors/gocardless",
           "concourse-101/connectors/google-drive",
+          "concourse-101/connectors/greenhouse",
           "concourse-101/connectors/microsoft-teams",
           "concourse-101/connectors/netsuite",
           "concourse-101/connectors/oracle-fusion",

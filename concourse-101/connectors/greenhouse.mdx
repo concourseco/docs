@@ -1,0 +1,68 @@
+---
+title: "Connect Greenhouse"
+sidebarTitle: "Greenhouse"
+description: "A Greenhouse Site Admin adds Concourse as an MCP client, then each person signs in with their own Greenhouse account."
+---
+
+Each person connects their own Greenhouse Recruiting account. Greenhouse only lets AI tools it has approved for your organization connect, and Concourse isn't in its list of supported tools. A Site Admin must add Concourse as a client first.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Greenhouse Site Admin | Confirms your plan includes Greenhouse MCP, adds Concourse as a client, and chooses the scopes. |
+| Each person who connects | Chooses **Greenhouse** in Concourse and signs in with their own Greenhouse account. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Check that you can use Greenhouse MCP
+
+Greenhouse MCP is in open beta. Your organization needs a **Core**, **Plus**, or **Pro** plan. The legacy Essential, Advanced, and Expert plans don't include it. Only a **Site Admin** can add clients and choose scopes.
+
+## Add Concourse as a client
+
+1. In Greenhouse, go to **Dev Center > MCP Access** and open the **Clients** tab.
+2. Select **Add client**. Concourse isn't in the dropdown of supported tools, so enter the details yourself.
+3. Fill in the client:
+
+| Field | Value |
+| --- | --- |
+| **Name** | `Concourse` |
+| **Description** | Optional, such as `Concourse finance AI` |
+| **Redirect URL pattern** | `^https://app\.concourse\.co/oauth/connector$` |
+
+4. Select **Save**.
+
+The pattern is a regular expression. Copy it exactly: the `^` and `$` make it match only Concourse's sign-in page, and each `\.` matches a literal dot. A pattern without them would also match other addresses.
+
+To stop everyone's access, delete the Concourse client. To change its name or description, edit it instead.
+
+## Choose the scopes
+
+Scopes on the **MCP Access** page set the most anyone can do through an AI tool. Each person is also limited by their own Greenhouse permissions.
+
+If no one has saved this page yet, Greenhouse applies read-only scopes: list applications, candidates, job interview stages, jobs, rejection reasons, scorecards, and users. To keep Concourse read-only, leave these as they are, or select only the list scopes your team needs and select **Save**.
+
+<Warning>
+Saving the page replaces the default scopes with your selection. Saving it with no scopes selected removes MCP access to all Greenhouse data. Turn on scopes that create, edit, or delete data only if Concourse should change Greenhouse records.
+</Warning>
+
+When you change scopes later, people who already connected must disconnect and connect again to pick up the change.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Greenhouse**.
+3. In the sign-in window, sign in to Greenhouse, review the requested access, and select **Authorize**.
+4. Check that Greenhouse appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again. If Greenhouse shows a redirect URL error, check that the Concourse client exists and that its pattern matches the one above exactly.
+
+Greenhouse connects whichever account you're signed in to. To connect a sandbox instead of production, or the other way around, sign out of Greenhouse first.
+
+## Check access
+
+Ask Concourse to list your open jobs, then the applications for one of them. Compare the jobs, candidates, and stages with Greenhouse. Listing only reads data, so this check changes nothing in Greenhouse.
+
+If a kind of data is missing, check that its scope is on in **Dev Center > MCP Access** and that you can see it in Greenhouse yourself.
+
+Official setup guide: [Set up Greenhouse MCP with supported AI tools](https://support.greenhouse.io/hc/en-us/articles/52096319906971-Set-up-Greenhouse-MCP-with-supported-AI-tools).
