@@ -47,6 +47,7 @@
         "pages": [
           "concourse-101/connectors/overview",
           "concourse-101/connectors/troubleshooting",
+          "concourse-101/connectors/aleph",
           "concourse-101/connectors/redshift",
           "concourse-101/connectors/anthropic-admin",
           "concourse-101/connectors/atlassian",

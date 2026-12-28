@@ -1,0 +1,46 @@
+---
+title: "Connect Aleph"
+sidebarTitle: "Aleph"
+description: "Aleph turns on MCP for your workspace and an admin turns on AI features, then each person signs in to Aleph from Concourse."
+---
+
+Each person connects their own Aleph account. Before anyone can connect, Aleph turns on MCP for your workspace and an Aleph workspace admin turns on AI features.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Aleph | Turns on Aleph MCP for your workspace when you ask. |
+| An Aleph workspace admin | Asks Aleph to turn on MCP, and turns on AI features in Aleph. |
+| Each person who connects | Chooses **Aleph** in Concourse and signs in with their own Aleph account. |
+| Concourse | Nothing. You don't create an app or an API key. |
+
+## Turn on MCP and AI features
+
+1. Ask your Aleph contact, or email [support@getaleph.com](mailto:support@getaleph.com), to turn on Aleph MCP for your workspace. Until it's on, every Aleph answer in Concourse says to contact Aleph.
+2. In Aleph, a workspace admin goes to **Settings > AI** and turns on **Enable AI Features**. Signing in from Concourse fails until this is on.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Aleph**.
+3. In the sign-in window, sign in to Aleph and approve access.
+4. Check that Aleph appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+Aleph is private when you connect it. You can share it from **Your connectors**, but anyone you share it with acts with your Aleph access.
+
+## What Concourse can see and change
+
+Concourse uses your existing Aleph permissions. It sees only the tables, dashboards, and integrations your Aleph account can see, and there's no separate permission to set up.
+
+Within those permissions, Concourse can also make changes: create, edit, or delete dashboard blocks, change dashboard layouts and filters, and refresh an integration. Concourse asks before it runs a tool that changes data, so review each one before you approve.
+
+## Check access
+
+Ask a budget versus actuals question you can check yourself, such as "What's our remaining engineering budget for Q2 compared to the plan?" Compare the answer with the same table in Aleph. This only reads data, so it changes nothing.
+
+If the answer says your workspace doesn't have access, Aleph hasn't turned on MCP yet. Contact Aleph support.
+
+Official setup guide: [Aleph MCP Connector](https://www.getaleph.com/apps/mcp).
