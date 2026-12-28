@@ -1,0 +1,74 @@
+---
+title: "Connect BigCommerce"
+sidebarTitle: "BigCommerce"
+description: "The store owner turns on Store Management MCP and grants each user scopes, then each person signs in to BigCommerce from Concourse and chooses a store."
+---
+
+Each person connects their own BigCommerce login. BigCommerce's Store Management MCP is in early access, and it gives a user no access until someone grants it. The store owner turns it on once per store, then grants scopes to each person who will connect.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| The BigCommerce store owner | Turns on **Management MCP** and accepts BigCommerce's terms. Only the owner can do this. |
+| The store owner, or a user they allow | Grants scopes to each person who will connect. |
+| Each person who connects | Chooses **BigCommerce** in Concourse, signs in, and chooses the store. |
+| Concourse | Nothing. You don't create an app, an API key, or a client ID. |
+
+## Turn on Store Management MCP
+
+Your store must be active. Suspended, cancelled, or closed stores can't connect.
+
+1. In the BigCommerce control panel, go to **Settings > API and MCP > MCP**.
+2. Turn on the **Management MCP** toggle.
+3. Select **Accept terms and join beta**. This accepts BigCommerce's terms on behalf of your organization.
+
+The card then shows who accepted the terms, the **MCP API Endpoint**, and a **Manage AI agent access** button. If you run more than one store, repeat these steps in each store.
+
+## Grant each user scopes
+
+Every user starts with no access, so a person who signs in before you grant scopes sees no tools.
+
+1. On the **Management MCP** card, select **Manage AI agent access**, then **Assign agent access**.
+2. Choose the control panel user who will connect.
+3. Set each scope:
+
+| Scope | Read-only lets Concourse | Modify also lets Concourse |
+| --- | --- | --- |
+| **Products** | View and search products | Create hidden products, assign categories, edit product text and custom fields, and change prices and price lists |
+| **Inventory** | View stock levels | Set stock levels |
+| **Orders** | List order summaries, without shopper contact details | Quote and issue refunds |
+| **Promotions** | View promotions | Create promotions, which start disabled |
+| **Store** | View your store's business contact details | Not available |
+
+For read-only access, set each scope Concourse needs to read-only and leave the rest at None. Grants are per store, so a user who works in several stores needs scopes in each one.
+
+<Warning>
+**Orders modify can refund real orders.** A refund returns money to the shopper, and Concourse can't undo it. Grant Orders modify only to people who already issue refunds. Concourse asks before it runs a tool that changes data, so check the amount and payment method before you approve.
+</Warning>
+
+Scopes cover a whole area. Products modify, for example, lets Concourse change any price it can see, not only the one you asked about.
+
+To let someone else manage grants, go to **Settings > Users**, edit their permissions, and give them **View AI MCP Scopes Grants** and **Create AI MCP Scopes Grants**. Turning Management MCP on or off stays with the store owner.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **BigCommerce**.
+3. In the sign-in window, sign in with your BigCommerce login. Two-factor authentication and single sign-on work as usual.
+4. Choose the store to connect.
+5. Check that BigCommerce appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again. If sign-in fails, check that the store is active and that Management MCP is on.
+
+BigCommerce is private when you connect it. You can share it from **Your connectors**, but anyone you share it with acts with your BigCommerce scopes, including refunds if you have Orders modify.
+
+## Check access
+
+Ask Concourse to find a product by name or SKU and tell you its price, then compare the price with the control panel. Searching only reads data, so this check changes nothing.
+
+If Concourse doesn't offer a tool you expect, the scope behind it is None or read-only. BigCommerce hides those tools instead of showing an error. Fix the grant on the **AI agent access** page, then disconnect and connect again.
+
+Clearing a user's grant stops their next tool calls, though a session already open can last until it expires. Turning Management MCP off revokes access for every connected user within a few minutes.
+
+Official setup guide: [Store Management MCP](https://docs.bigcommerce.com/developer/api-reference/mcp/store-management).

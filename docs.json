@@ -50,6 +50,7 @@
           "concourse-101/connectors/redshift",
           "concourse-101/connectors/anthropic-admin",
           "concourse-101/connectors/atlassian",
+          "concourse-101/connectors/bigcommerce",
           "concourse-101/connectors/bigquery",
           "concourse-101/connectors/bill",
           "concourse-101/connectors/brevo",
