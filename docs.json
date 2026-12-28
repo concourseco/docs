@@ -62,6 +62,7 @@
           "concourse-101/connectors/microsoft-teams",
           "concourse-101/connectors/netsuite",
           "concourse-101/connectors/oracle-fusion",
+          "concourse-101/connectors/outreach",
           "concourse-101/connectors/pigment",
           "concourse-101/connectors/power-bi",
           "concourse-101/connectors/rapid-global",

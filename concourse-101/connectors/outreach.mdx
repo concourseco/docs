@@ -1,0 +1,55 @@
+---
+title: "Connect Outreach"
+sidebarTitle: "Outreach"
+description: "An Outreach admin turns on the MCP Server for your organization, then each licensed user signs in with their own Outreach account."
+---
+
+Each person connects their own Outreach account. An Outreach admin turns on the MCP Server once for your organization first.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your Outreach account executive | Confirms your plan includes the Amplify add-on with active credits. |
+| An Outreach admin | Turns on the MCP Server and chooses whether it allows create and delete actions. |
+| Each person who connects | Chooses **Outreach** in Concourse and signs in with their own Outreach account. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Check that you can use the MCP Server
+
+- Your organization needs the **Amplify** add-on with active credits. If you don't have it or aren't sure, ask your Outreach account executive.
+- Each person who connects must be an active, licensed user with access to at least one Outreach instance.
+
+## Turn on the MCP Server
+
+1. In Outreach, go to **Administration > Organization > Org Info**.
+2. Under **MCP Server**, turn the toggle on. Only organization admins can change it. If it's grayed out, your organization doesn't have Amplify.
+3. Choose the write settings:
+
+| Setting | Default | What it allows |
+| --- | --- | --- |
+| Create | On | Concourse can create records, such as prospects, tasks, and sequences. |
+| Delete | Off | Concourse can delete records, such as accounts and prospects. |
+
+Leave **Delete** off unless people need Concourse to delete records. Turn **Create** off if Concourse should only read Outreach data. Concourse asks before it runs a tool that changes data, so review each one before you approve.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Outreach**.
+3. In the sign-in window, sign in to Outreach and complete any extra steps your organization requires, such as SSO.
+4. Check that Outreach appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+Outreach connects the instance you're signed in to in your browser. If the wrong instance connects, or sign-in fails, sign out of every Outreach instance, disconnect Outreach in Concourse, and connect again.
+
+Outreach is private when you connect it. You can share it with colleagues from **Your connectors**.
+
+## Check access
+
+Ask Concourse to find an account you work in Outreach and list its open opportunities, then compare them with Outreach. Searching only reads data, so this check changes nothing.
+
+Concourse sees only what your Outreach profile allows. Outreach also applies its API rate limits, so a long question that needs many lookups can slow down.
+
+Official setup guide: [Outreach MCP Server Overview](https://support.outreach.io/support/solutions/articles/159000425158-outreach-mcp-server-overview).
