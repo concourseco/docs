@@ -1,0 +1,51 @@
+---
+title: "Connect Affinity"
+sidebarTitle: "Affinity"
+description: "Create an Affinity API key under Settings > Manage Apps, then paste it into the Affinity connector in Concourse."
+---
+
+Each person connects Affinity with their own API key. Concourse acts with the Affinity permissions of the person who created the key.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Each person who connects | Creates an API key in Affinity and pastes it into the Affinity connector in Concourse. |
+| Concourse | Nothing. You don't create an app or share a client ID with Concourse. |
+
+## Check your plan
+
+The Affinity MCP Server needs an Affinity **Scale**, **Advanced**, or **Enterprise** plan.
+
+## Create an API key
+
+1. In Affinity, go to **Settings > Manage Apps**.
+2. Select **New App**. Enter a name, such as `Concourse`, and a description, such as `API key for Concourse`. Leave **API version** and **IP Allowlist** blank.
+3. Copy the API key.
+
+<Warning>
+Anyone with this key can do everything your Affinity account can do. Paste it only into the Affinity connector in Concourse, never into a chat, email, or document.
+</Warning>
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Affinity**.
+3. Paste the key into **API key** and confirm. Paste the key alone, without `Bearer` or any other text.
+4. Check that Affinity appears under **Your connectors**.
+
+## What Concourse can see and change
+
+Concourse acts as the person who created the key. Affinity applies that person's list access, role, and field visibility to every request, so Concourse sees only what they can see in Affinity.
+
+An API key can't be limited to read-only. Within the key owner's permissions, Concourse can create and update people, companies, opportunities, and notes, merge duplicates, and upload files. It can also **permanently delete** people, companies, opportunities, and notes, which Affinity can't undo. Concourse asks before it runs a tool that changes data, so review each one before you approve.
+
+Affinity is private when you connect it. You can share it from **Your connectors**, but anyone you share it with acts as you in Affinity, including making changes and deletions. Share it only with people who should have your Affinity access.
+
+To revoke access, delete the app under **Settings > Manage Apps** in Affinity, then remove Affinity from **Your connectors**.
+
+## Check access
+
+Ask Concourse to find a company you track in Affinity and list the lists it appears on, then compare the answer with Affinity. Searching only reads data, so this check changes nothing.
+
+Official setup guides: [Affinity MCP authentication](https://developer.affinity.co/pages/mcp/authentication) and [Connect other MCP clients](https://developer.affinity.co/pages/mcp/other-clients).
