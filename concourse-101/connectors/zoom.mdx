@@ -1,0 +1,87 @@
+---
+title: "Connect Zoom"
+sidebarTitle: "Zoom"
+description: "Sign in to Zoom from Concourse to search meetings, read notes and recordings, and create or update meetings after you approve. Remove the app in Zoom to revoke access."
+---
+
+Each person connects their own Zoom account. Concourse can reach only the meetings, notes, and recordings your Zoom account can already open. You don't create a Zoom app or enter a client ID; Concourse provides the app.
+
+## Before you connect
+
+- **Zoom in your Concourse workspace.** Zoom must be turned on for your workspace. If you don't see it under **Discover all connectors**, ask your Concourse admin or contact [support@concourse.co](mailto:support@concourse.co).
+- **A Zoom account.** Sign in with the account that owns or attended the meetings you want to ask about.
+- **Cloud recordings.** Listing and reading recordings needs a Zoom Pro or higher plan with **Cloud Recording** turned on.
+- **Summaries and notes.** Meeting summaries, transcripts, and My Notes are available only when Zoom's AI features are turned on for your account.
+- **Admin approval.** If your Zoom account requires approval for Marketplace apps, a Zoom account owner or admin must approve Concourse first.
+
+## Add the app
+
+1. In Concourse, open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Zoom**.
+3. In the sign-in window, sign in to Zoom.
+4. Review the permissions Concourse asks for, then select **Allow**.
+5. Check that Zoom appears under **Your connectors**.
+
+Concourse asks Zoom for these permissions:
+
+| Permission | What Concourse uses it for |
+| --- | --- |
+| Search meetings | Finds meetings by topic, attendee, or date. |
+| Read meeting assets | Reads a meeting's summary, recording links, whiteboards, and agenda. |
+| Read My Notes | Reads a note and, if you ask, its transcript. |
+| List and read cloud recordings | Finds your recordings and reads their transcripts, summaries, and next steps. |
+| Create and update meetings | Schedules a meeting or changes one, only after you approve. |
+
+Zoom is private when you connect it. You can share it from **Your connectors**, but anyone you share it with acts as you in Zoom, including scheduling and changing your meetings.
+
+## Use Zoom in Concourse
+
+Ask in plain language. For example:
+
+- **Search meetings:** "Find my meetings with Acme from the last two weeks."
+- **Read notes and recordings:** "Summarize the decisions and next steps from yesterday's pricing review, and link the recording."
+- **Create a meeting:** "Schedule a 30-minute budget check-in with Priya next Tuesday at 10am Pacific."
+- **Update a meeting:** "Move Thursday's forecast review to 3pm and add the Q1 deck to the agenda."
+
+Concourse always asks before it creates or updates a meeting. Check the title, time, time zone, and attendees, then approve. Reading meetings, notes, and recordings changes nothing in Zoom.
+
+Zoom limits creating and updating meetings to 100 requests per day for each host.
+
+## Remove the app
+
+To stop Concourse's access, do both:
+
+1. **In Concourse:** open **Connectors**, find Zoom under **Your connectors**, open its menu, and select **Disconnect**. Concourse stops using the connection and asks Zoom to revoke its access.
+2. **In Zoom:** sign in to the [Zoom App Marketplace](https://marketplace.zoom.us/), select **My Library**, find **Concourse**, open its **More** menu under **Actions**, and select **Remove**. This revokes Concourse's access in Zoom even if Concourse can't reach Zoom.
+
+After you remove the app, Concourse can't read any more of your Zoom data. Answers Concourse already gave stay in your Concourse chats and reports. To ask Concourse to delete data it stored from Zoom, email [privacy@concourse.co](mailto:privacy@concourse.co).
+
+## Troubleshooting
+
+**Zoom isn't under Discover all connectors.** Zoom isn't turned on for your workspace yet. Ask your Concourse admin or contact support.
+
+**Zoom says the app needs approval, or shows Request instead of Allow.** Your Zoom account restricts Marketplace apps. Ask your Zoom account owner or admin to approve Concourse, then connect again.
+
+**The sign-in window doesn't open.** Allow pop-ups for Concourse and try again.
+
+**The wrong Zoom account connected.** Zoom connects the account you're signed in to in your browser. Disconnect Zoom in Concourse, sign out of Zoom, then connect again with the right account.
+
+**A meeting has no summary, transcript, or recording.** The meeting wasn't recorded to the cloud, Zoom's AI features were off, or your account can't open that meeting in Zoom. Check the meeting in Zoom first.
+
+**Concourse stopped reaching Zoom.** The app was removed in Zoom or your Zoom session ended. Disconnect Zoom in Concourse and connect again.
+
+**Anything else.** Contact [support@concourse.co](mailto:support@concourse.co) or see [Contact Concourse](/concourse-101/contact).
+
+## Privacy and support
+
+Concourse uses your Zoom data only to answer your requests and to create or update meetings you approve. Meeting details and excerpts can be stored in your chat history and reports, encrypted in transit and at rest.
+
+- [Concourse Privacy Policy](https://www.concourse.ai/privacy)
+- [Concourse Terms of Service](https://www.concourse.ai/terms)
+- [Concourse Trust Center](https://trust.concourse.co)
+- Support: [support@concourse.co](mailto:support@concourse.co)
+
+## Zoom documentation
+
+- [Zoom MCP server](https://developers.zoom.us/docs/mcp/zoom/)
+- [Adding and removing Marketplace apps](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062865)

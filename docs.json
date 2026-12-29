@@ -82,7 +82,8 @@
           "concourse-101/connectors/snowflake",
           "concourse-101/connectors/workday-adaptive-planning",
           "concourse-101/connectors/workflow-email",
-          "concourse-101/connectors/workiva"
+          "concourse-101/connectors/workiva",
+          "concourse-101/connectors/zoom"
         ]
       },
       {
