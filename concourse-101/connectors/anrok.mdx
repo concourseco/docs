@@ -1,0 +1,50 @@
+---
+title: "Connect Anrok"
+sidebarTitle: "Anrok"
+description: "Each person signs in to Anrok from Concourse, chooses the Anrok account for the entity they work in, and approves access."
+---
+
+Each person connects their own Anrok login. Concourse sees and does only what your role in Anrok allows. You don't paste an API key or a server address.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Your Anrok account team | Confirms your Anrok plan includes MCP access. |
+| An Anrok Admin | Adds each person who will connect as a user under **Settings > Team**. |
+| Each person who connects | Chooses **Anrok** in Concourse, signs in, chooses the account, and approves access. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Before you connect
+
+- **Check your plan.** Your Anrok plan must include MCP access. If you're not sure, ask your Anrok account team.
+- **Get access to the account.** You need an Anrok login on the account you want to connect. If you don't have one, ask an Anrok Admin to add you under **Settings > Team**.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Anrok**.
+3. In the sign-in window, sign in to Anrok. If you're already signed in, Anrok skips this step.
+4. Choose the Anrok account to connect.
+5. Review the permissions Concourse asks for, then select **Allow**.
+6. Check that Anrok appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+### Choose the right entity
+
+Each connection reaches one Anrok account. If you manage several entities, choose the account for the entity you want Concourse to work with. To switch entities, disconnect Anrok in Concourse, connect again, and choose the other account at sign-in.
+
+## What Concourse can see and change
+
+Concourse asks Anrok for access to certificates, customers, products, registrations, and transactions, including writing transactions. What it can actually see and do still matches your role in Anrok.
+
+Concourse asks before it runs a tool that creates or changes data, so review each one before you approve.
+
+Anrok is private when you connect it. You can share it from **Your connectors**, but anyone you share it with acts with your Anrok access.
+
+## Check access
+
+Ask Concourse "Which of my returns are due this month?", then compare the answer with Anrok. This only reads data, so it changes nothing.
+
+Official setup guide: [Connect Anrok to your AI assistant](https://help-center.anrok.com/hc/en-us/articles/55871054570771-Connect-Anrok-to-your-AI-assistant).

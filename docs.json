@@ -50,6 +50,7 @@
           "concourse-101/connectors/affinity",
           "concourse-101/connectors/aleph",
           "concourse-101/connectors/redshift",
+          "concourse-101/connectors/anrok",
           "concourse-101/connectors/anthropic-admin",
           "concourse-101/connectors/atlassian",
           "concourse-101/connectors/bigcommerce",
