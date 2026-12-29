@@ -1,0 +1,82 @@
+---
+title: "Connect Braze"
+sidebarTitle: "Braze"
+description: "A Braze company admin turns on MCP OAuth access and approves Concourse's redirect URI, then each person signs in to Braze from Concourse."
+---
+
+Each person connects their own Braze login. Concourse can do only what your Braze dashboard permissions allow. Before anyone can connect, a Braze company admin turns on MCP access and approves Concourse.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Braze company admin | Turns on **MCP OAuth access** and approves Concourse's redirect URI. |
+| A Braze admin, or a user with **Edit Dashboard Users** | Gives limited users the **Use MCP Server** permission in each workspace they need. |
+| Each person who connects | Chooses **Braze** in Concourse, signs in, and approves access. |
+| Concourse | Nothing. You don't create an app, an API key, or a client ID. |
+
+## Before you connect
+
+The Braze MCP server needs a **paid Braze account**. Free trial accounts can't connect.
+
+## Turn on MCP and approve Concourse
+
+A user with the company-level **Admin** permission does both steps. Turning on only one isn't enough.
+
+1. In Braze, go to **Settings > Admin Settings > External Connections**.
+2. Under **Global access controls**, turn on **MCP OAuth access**.
+3. Open the **MCP Clients** tab and select **Add MCP client > Add custom redirect URIs**.
+4. Enter this redirect URI exactly, then select **Save**:
+
+```text
+https://app.concourse.co/oauth/connector
+```
+
+Concourse isn't one of Braze's verified MCP clients, so Braze matches this address exactly, including the path. Check that its status is **Approved**.
+
+## Give users workspace access
+
+Company admins and workspace admins can already connect. For each limited user:
+
+1. Go to **Settings > User Management**.
+2. In each workspace the user should reach through Concourse, give them the **Use MCP Server** permission.
+
+Concourse can't do more than the user's dashboard permissions allow. Reading data needs the matching view permission, and changing data, such as editing a campaign, needs the matching edit or create permission. If your access is limited to a team rather than a whole workspace, some tools may not work.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Braze**.
+3. In the sign-in window, sign in to Braze. If your login reaches more than one company, choose the company to connect.
+4. Review the access Concourse asks for, check the Braze Privacy Policy acknowledgment, and select **Continue**.
+5. Check that Braze appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+Each connection reaches one Braze company. To switch companies, disconnect Braze in Concourse, connect again, and choose the other company at sign-in.
+
+If you work in several workspaces, name the workspace in your question, such as "in the Production workspace". Otherwise Concourse may ask which one you mean.
+
+Concourse asks before it runs a tool that changes data, so check the workspace and the change before you approve. Braze is private when you connect it. You can share it from **Your connectors**, but anyone you share it with acts with your Braze access.
+
+## Check access
+
+Ask Concourse "Show my recent Canvases from the Production workspace," using your own workspace name, then compare the list with Braze. This only reads data, so it changes nothing.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| "This app needs approval" or "An unexpected error occurred" | A company admin must add Concourse's redirect URI under **MCP Clients**, or unblock it. |
+| `OAUTH_MCP_SERVER_DISABLED` | A company admin must turn on **MCP OAuth access**. |
+| `OAUTH_MCP_PERMISSION_DENIED` | Ask an admin for **Use MCP Server** in each workspace you need. |
+| Reading works, but changes fail with `403` | You don't have the matching edit or create permission in Braze. Ask an admin, then connect again. |
+| A working connection stops | An admin may have revoked MCP tokens. Disconnect Braze in Concourse and connect again. |
+
+## Revoke access
+
+- **One user:** remove their **Use MCP Server** permission. Their connection loses access on the next request.
+- **Everyone:** a company admin selects **Revoke MCP OAuth tokens** under **External Connections**. Every connected AI tool, not only Concourse, loses access, and everyone must connect again.
+- **Concourse only, for new connections:** select **Block** on Concourse's redirect URI. Blocking doesn't end existing connections, so also revoke tokens or remove permissions.
+
+Official setup guides: [Setting up the Braze MCP server](https://www.braze.com/docs/user_guide/brazeai/mcp_server/setup/) and [Manage OAuth settings](https://www.braze.com/docs/user_guide/administer/global/admin_settings/oauth_admin).
