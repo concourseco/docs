@@ -63,6 +63,7 @@
           "concourse-101/connectors/drivetrain",
           "concourse-101/connectors/gocardless",
           "concourse-101/connectors/google-drive",
+          "concourse-101/connectors/gorgias",
           "concourse-101/connectors/greenhouse",
           "concourse-101/connectors/lago",
           "concourse-101/connectors/microsoft-teams",

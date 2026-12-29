@@ -1,0 +1,52 @@
+---
+title: "Connect Gorgias"
+sidebarTitle: "Gorgias"
+description: "Each person signs in to Gorgias from Concourse with their brand's subdomain and approves access. Works on every Helpdesk plan."
+---
+
+Each person connects their own Gorgias account. Concourse acts as you and can do only what your Gorgias role allows.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| Each person who connects | Chooses **Gorgias** in Concourse, enters the brand's subdomain, and approves access. |
+| Concourse | Nothing. You don't create an app, an API key, or a client ID. |
+
+## Before you connect
+
+- **Plan:** any Gorgias Helpdesk plan works. You don't need AI Agent.
+- **Role:** every Gorgias role can connect. Some actions need a Lead or Admin role.
+- **Subdomain:** find the `your-brand` part of your account address, `your-brand.gorgias.com`. You enter it when you sign in.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Gorgias**.
+3. In the sign-in window, enter your Gorgias subdomain and select **Continue**.
+4. Select **Allow Access**, review the data Concourse asks for, then select **Authorize**.
+5. Check that Gorgias appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+Each connection reaches one Gorgias account. If you run several brands on separate accounts, connect the brand you want Concourse to work with. To switch brands, disconnect Gorgias, connect again, and enter the other subdomain.
+
+## What Concourse can see and change
+
+Concourse asks Gorgias for access to read customers, tags, and statistics, and to read and write tickets. Within your Gorgias role, it can search and read tickets, look up customers, and pull reports such as response times and ticket volume. It can also update tickets, add internal notes, and reply to customers.
+
+<Warning>
+**A ticket reply can reach a real customer.** Concourse asks before it runs a tool that changes data, so check each reply and ticket change before you approve.
+</Warning>
+
+Gorgias sends ticket messages and customer names and contact details as they appear, without masking personal data.
+
+Gorgias is private when you connect it. You can share it from **Your connectors**, but anyone you share it with acts as you in Gorgias, including replying to customers.
+
+## Check access
+
+Ask Concourse "Find recent tickets about refunds and summarize what customers are asking for," then compare a few of the tickets with Gorgias. This only reads data, so it changes nothing.
+
+If a request fails with an "Insufficient role" message, your Gorgias role doesn't allow that action. Ask a Gorgias Admin.
+
+Official setup guide: [Connect your AI assistant to the Gorgias MCP](https://helpcenter.gorgias.com/en-US/connect-your-ai-assistant-to-the-gorgias-mcp-6310546).
