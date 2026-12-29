@@ -1,0 +1,64 @@
+---
+title: "Connect Pendo"
+sidebarTitle: "Pendo"
+description: "A Pendo subscription admin turns on AI access, then each person signs in to Pendo from Concourse. US region only."
+---
+
+Each person connects their own Pendo login, and Concourse sees only what your Pendo permissions allow. The Concourse connector works with Pendo subscriptions in the **US** region only.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Pendo subscription admin | Turns on the Pendo MCP server under **AI access**, and optionally write tools. |
+| Each person who connects | Chooses **Pendo** in Concourse, signs in, and selects **Allow**. |
+| Concourse | Nothing. You don't create an app, an API key, or a client ID. |
+
+## Check your region
+
+Look at the address you use to sign in to Pendo:
+
+| You sign in at | Region | Works with Concourse |
+| --- | --- | --- |
+| `app.pendo.io` | US | Yes |
+| `us1.app.pendo.io` | US1 | No |
+| `app.eu.pendo.io`, `app.jpn.pendo.io`, or `app.au.pendo.io` | EU, Japan, or Australia | No |
+
+US and US1 are separate data centers, and Pendo keeps each region's data apart. If your subscription isn't in US, contact [support@concourse.co](mailto:support@concourse.co).
+
+## Turn on AI access
+
+A Pendo subscription admin does this once:
+
+1. In Pendo, go to **Settings > Subscription settings** and open the **AI access** tab.
+2. Turn on **Pendo MCP server (read-only tools)**. This lets Concourse query your Pendo data.
+3. Optional: turn on **Pendo MCP server (write tools)** to let Concourse take actions in Pendo, such as creating feedback items. Leave it off to keep Concourse read-only.
+
+After an admin turns on the MCP server, any Pendo user can connect.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Pendo**.
+3. In the sign-in window, sign in to Pendo. Pendo shows how long the connection can stay active. Select **Allow**.
+4. Check that Pendo appears under **Your connectors**.
+
+If the sign-in window doesn't open, allow pop-ups for Concourse and try again.
+
+One connection covers every US Pendo subscription you belong to. To ask about a specific one, include its subscription ID in your question.
+
+If write tools are on, Concourse asks before it runs a tool that changes data, so review each one before you approve. Pendo is private when you connect it. You can share it from **Your connectors**, but anyone you share it with acts with your Pendo access.
+
+## Session expiry
+
+Pendo ends the connection after a maximum session length, timed from when you selected **Allow**. When that happens, Concourse can no longer reach Pendo. Disconnect Pendo in **Your connectors** and connect again.
+
+If you belong to more than one Pendo subscription, Pendo uses the shortest maximum session length across all of them, which may not be the one you work in. A subscription admin sets it under **Settings > Subscription settings > Security and privacy**.
+
+## Check access
+
+Ask Concourse to list your Pendo applications, then compare the list with Pendo. This only reads data, so it changes nothing.
+
+If Concourse connects but finds no data, check that an admin turned on the MCP server under **AI access**, that you can see the data in Pendo yourself, and that you named the right subscription.
+
+Official setup guide: [Connect to the Pendo MCP server](https://support.pendo.io/hc/en-us/articles/41102236924955).
