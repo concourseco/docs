@@ -1,0 +1,57 @@
+---
+title: "Connect Lago"
+sidebarTitle: "Lago"
+description: "Use a Lago API key, ideally a dedicated one, and paste it into the Lago connector in Concourse. US Cloud only."
+---
+
+Concourse connects to Lago's hosted MCP server with a Lago API key. The connector works with **Lago US Cloud** only. EU Cloud and self-hosted Lago can't connect yet.
+
+## Who does what
+
+| Who | What they do |
+| --- | --- |
+| A Lago admin | Gives you an API key, and on Premium plans creates one just for Concourse. |
+| The person who connects | Pastes the key into the Lago connector in Concourse. |
+| Concourse | Nothing. You don't create an app or share a client ID. |
+
+## Choose an API key
+
+Concourse can do anything the key allows, including billing changes such as creating invoices, applying coupons, and terminating subscriptions. Pick the key that limits this the most:
+
+| Option | Plan | How |
+| --- | --- | --- |
+| **Dedicated key** (recommended) | Premium | In Lago, go to **Developers > API keys** and select **Add a key**. Name it `Concourse`. Lago emails every organization admin when a key is created. |
+| **Dedicated key with limited permissions** | Enterprise add-on | When you add or edit the key, set **read** or **write** for each object. Give only **read** if Concourse should answer questions without changing billing. |
+| **Existing key** | Any plan | In **Developers > API keys**, select **Reveal** and copy the key. This is the same key your other integrations use. |
+
+Use an existing key only if you can't add a dedicated one. You can't revoke it for Concourse alone without breaking every other integration that uses it.
+
+## Connect in Concourse
+
+1. Open **Connectors > See all or add more**.
+2. Under **Discover all connectors**, choose **Lago**.
+3. Paste the key into **API key** and confirm. Paste the key alone, without `Bearer` or any header name.
+4. Check that Lago appears under **Your connectors**.
+
+<Warning>
+Anyone with this key can read and change your billing data. Paste it only into the **API key** field of the Lago connector, never into a chat, email, or document.
+</Warning>
+
+## Sharing and billing changes
+
+Lago is private when you connect it. You can share it from **Your connectors**, but everyone you share it with uses your key. They get its full access, whatever their own role in Lago, including billing changes if the key can write.
+
+Concourse asks before it runs a tool that changes data, so review each one before you approve. A voided invoice or a terminated subscription isn't undone by asking again.
+
+## Revoke access
+
+- **Dedicated key:** in **Developers > API keys**, select **Delete** on the Concourse key. It stops working right away, and your other keys keep working. Lago only lets you delete a key when your organization has more than one.
+- **Existing key:** don't delete or rotate it for Concourse. Rotating replaces the key everywhere at once and breaks every integration that uses it. Remove Lago from **Your connectors** instead, then add a dedicated key when you can.
+
+## Check access
+
+Ask Concourse to list your pending invoices from last month, then compare the invoices and amounts with Lago. Listing only reads data, so this check changes nothing.
+
+Lago limits each organization to 5 requests per second, shared with your other uses of the MCP server.
+
+Official setup guides: [Lago MCP server](https://getlago.com/docs/guide/ai-agents/mcp-server) and [Lago API keys](https://getlago.com/docs/guide/security/api-keys).
